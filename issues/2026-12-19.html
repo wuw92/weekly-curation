@@ -12,7 +12,6 @@
   --muted: #78716c;
   --rule: #e7e5e4;
   --accent: #1f6f78;
-  --accent-soft: #e4f4f5;
   --code-bg: #f5f5f4;
   --cat-tech: #8a5a00;
   --cat-tech-bg: #fce5a8;
@@ -37,7 +36,6 @@
     --muted: #a8a29e;
     --rule: #2e2b28;
     --accent: #5ec2cc;
-    --accent-soft: #15292b;
     --code-bg: #262320;
     --cat-tech: #f5c45e;
     --cat-tech-bg: #3b2d12;
@@ -236,8 +234,8 @@ a:hover {
   padding: 2px 9px;
   border-radius: 999px;
   border: 1px solid transparent;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--code-bg);
+  color: var(--ink-soft);
   font-weight: 600;
 }
 
@@ -367,15 +365,15 @@ a:hover {
   color: var(--accent);
 }
 
-.entry-context {
-  margin: 0 0 18px !important;
+.entry p.entry-context {
+  margin: 0 0 18px;
   padding: 8px 12px;
   border-left: 3px solid var(--rule);
   background: var(--code-bg);
   border-radius: 0 6px 6px 0;
   font-size: 13.8px;
   line-height: 1.65;
-  color: var(--muted) !important;
+  color: var(--muted);
 }
 
 .entry-tech .entry-context { border-left-color: var(--cat-tech-bd); }
