@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>每周推荐｜2026-12-19</title>
+  <style>:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --ink: #1c1917;
+  --ink-soft: #44403c;
+  --muted: #78716c;
+  --rule: #e7e5e4;
+  --accent: #9a3412;
+  --accent-soft: #fff7ed;
+  --code-bg: #f5f5f4;
+  --serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141312;
+    --surface: #1c1a18;
+    --ink: #f5f4f0;
+    --ink-soft: #d6d3d1;
+    --muted: #a8a29e;
+    --rule: #2e2b28;
+    --accent: #fb923c;
+    --accent-soft: #291e14;
+    --code-bg: #262320;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.82;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: opacity 0.15s ease;
+}
+
+a:hover {
+  opacity: 0.78;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 44px 20px 72px;
+}
+
+@media (min-width: 640px) {
+  .wrap {
+    padding: 64px 28px 96px;
+  }
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+  opacity: 1;
+}
+
+.site-brand {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--ink) !important;
+  letter-spacing: 0.04em;
+}
+
+.mast {
+  margin-bottom: 44px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.mast-kicker {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.mast h1 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 5vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.mast-lead {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 16.5px;
+  line-height: 1.75;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.issue-card {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.issue-card:first-child {
+  padding-top: 6px;
+}
+
+.issue-card-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.issue-id-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: var(--muted);
+}
+
+.issue-card-title {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.issue-card-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.issue-card-title a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.issue-card-question {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.issue-card-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.issue-card-items li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.pill {
+  flex: none;
+  display: inline-block;
+  font-size: 11.5px;
+  line-height: 1.4;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.entry {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.entry:last-of-type {
+  border-bottom: none;
+}
+
+.entry-header {
+  margin-bottom: 20px;
+}
+
+.entry-header .pill {
+  margin-bottom: 10px;
+}
+
+.entry h2 {
+  font-family: var(--serif);
+  font-size: clamp(22px, 4vw, 27px);
+  line-height: 1.32;
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.entry-orig-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.entry-meta {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.entry-figure {
+  margin: 22px 0 24px;
+  padding: 0;
+}
+
+.entry-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.entry-figure figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.subhead {
+  margin: 22px 0 8px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.entry p {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+}
+
+.entry code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: var(--ink);
+}
+
+.cite {
+  font-size: 0.72em;
+  margin-left: 1px;
+}
+
+.cite a {
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sources {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.sources-label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.sources ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.sources li {
+  word-break: break-word;
+}
+
+.cite-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.issue-footer {
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.issue-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.issue-pager a {
+  text-decoration: none;
+  color: var(--ink-soft);
+}
+
+.issue-pager a:hover {
+  color: var(--accent);
+}
+
+.site-foot {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-nav">
+      <a class="site-brand" href="../index.html">每周推荐</a>
+      <a href="../index.html">← 全部期次</a>
+    </nav>
+    <header class="mast">
+      <p class="mast-kicker">2026-12-19 · 2026-12-19-v3</p>
+      <h1>每周推荐｜2026-12-19</h1>
+      <p class="mast-lead">本期问题：当我们在系统里叠加上下文、噪声与防错规则，为什么“给得更满”或“管得更严”常会适得其反——冗余与噪声究竟何时拖垮系统，何时反而救了它？</p>
+    </header>
+    <main>
+      <article class="entry"><div class="entry-header"><span class="pill">信息 · 文章</span><h2>先补回切碎的上下文</h2><p class="entry-orig-title">Introducing Contextual Retrieval</p><p class="entry-meta">Anthropic Engineering · 2024</p></div><p>传统 RAG 切块常把主语和语境一并切掉，例如一段“季度营收增长 3%”脱离财报原文后，向量与词法检索都无从锚定。<sup class="cite"><a href="#ref-1">[1]</a></sup> Anthropic 的一手工程复盘没有魔改检索器，而是在建索引前用缓存整篇原文的提示词，为每个分块前置 50–100 token 定位说明（每百万文档 token 一次性成本约 1.02 美元），再同步喂给向量与 BM25。<sup class="cite"><a href="#ref-1">[1]</a></sup> 在代码库、论文、小说等多领域对照中，top-20 检索失败率从 5.7% 依次降到 3.7%（仅上下文向量，-35%）、2.9%（叠加 BM25，-49%），加重排后降至 1.9%（-67%）；作者还坦率补了一刀——若语料不足 20 万 token，直接整库塞进缓存提示词往往比折腾 RAG 更稳，而他们实测给分块拼通用全文摘要收益甚微。<sup class="cite"><a href="#ref-1">[1]</a></sup> 这提醒我们，检索质量很多时候死在切块时的信息截断，而不是模型不够大。</p><h3 class="subhead">入口</h3><p>直接看 “Performance improvements” 与 “Further boosting performance with Reranking” 两节的逐层消融数字，顺手对比开头关于 20 万 token 阈值的取舍说明。<sup class="cite"><a href="#ref-1">[1]</a></sup></p><aside class="sources"><div class="sources-label">来源</div><ul><li id="ref-1"><span class="cite-num">[1]</span><a href="https://www.anthropic.com/engineering/contextual-retrieval" target="_blank" rel="noopener noreferrer">Introducing Contextual Retrieval (Anthropic, 2024)</a></li></ul></aside></article><article class="entry"><div class="entry-header"><span class="pill">论文</span><h2>噪声反胜“看似相关”</h2><p class="entry-orig-title">The Power of Noise: Redefining Retrieval for RAG Systems</p><p class="entry-meta">Florin Cuconasu, Giovanni Trappolini 等（SIGIR &#x27;24） · 2024</p></div><p>这篇 SIGIR &#x27;24 论文正面撞碎了“检索器精度越高、RAG 效果越好”的默认假设：作者在 2100 万条维基百科片段的 NQ-open 评测中，把召回文档细分为含答案的相关文档、语义极近却不含答案的“干扰文档”（如问拿破仑的马却召回约瑟芬的马），以及完全无关的随机噪声。<sup class="cite"><a href="#ref-2">[2]</a></sup> 实验结果极具反差——排在检索前列的高分干扰文档最伤生成质量；相反，把少量高置信召回（3–5 篇）紧贴问题放置、再在特定位置塞入完全无关的随机文档，反倒让多个大模型的问答准确率最高提升 35%，且在真实检索而非神谕设定下所有测试模型都受益。<sup class="cite"><a href="#ref-2">[2]</a></sup> 作者测量到随机文档让注意力分数熵升至约三倍（可能缓解了注意力熵坍缩），但明确声明完整理论机理尚未定论。<sup class="cite"><a href="#ref-2">[2]</a></sup> 我看重它并非真要在生产里硬塞乱码，而是它把“IR 相关性”与“LLM 条件生成可用性”之间的裂缝摊在了桌面上。</p><h3 class="subhead">入口</h3><p>先读第 1 节拿破仑战马的干扰定义，再直接跳到第 5.5 节 “Retriever Trade-Off” 与 “On The Unreasonable Effectiveness Of Random Documents”。<sup class="cite"><a href="#ref-2">[2]</a></sup></p><aside class="sources"><div class="sources-label">来源</div><ul><li id="ref-2"><span class="cite-num">[2]</span><a href="https://arxiv.org/abs/2401.14887" target="_blank" rel="noopener noreferrer">The Power of Noise: Redefining Retrieval for RAG Systems (SIGIR &#x27;24)</a></li><li id="ref-3"><span class="cite-num">[3]</span><a href="https://arxiv.org/html/2401.14887v4" target="_blank" rel="noopener noreferrer">HTML version (arXiv:2401.14887v4)</a></li></ul></aside></article><article class="entry"><div class="entry-header"><span class="pill">边界 · 旧文</span><h2>复杂系统本来就带病运转</h2><p class="entry-orig-title">How Complex Systems Fail</p><p class="entry-meta">Richard I. Cook · 1998</p></div><p>这份仅四页、18 条断言的经典短论，出自芝加哥大学认知技术实验室对高危医疗与工程事故的长期观察，近三十年后读来依然锋利得像昨天写就。<sup class="cite"><a href="#ref-4">[4]</a></sup> Cook 直接戳破复盘会上最常见的“单一根因”叙事：复杂系统天生多重设防且常态带病运转（第 3–5 条），灾难只能由多个微小隐患串联触发，事后追认“根因”往往只是社会归责与后见之明偏差（第 7–8 条）。<sup class="cite"><a href="#ref-4">[4]</a></sup> 最值得工程师警惕的是第 14–15 条：为了消灭高频小故障而不断叠加的新技术与严苛补丁，常常提高系统耦合度，反而悄悄打开罕见大灾难的新通道；真正的安全不是静态部件堆出来的，而靠一线操作者在持续接触边界中校准“包络线边缘”（第 16–18 条）。<sup class="cite"><a href="#ref-4">[4]</a></sup> 它恰好为“反脆弱”与复杂系统冗余提供了最冷静的一手工程注脚。</p><h3 class="subhead">入口</h3><p>全文仅 10 分钟可读完，建议重点精读第 5、7、14、15、18 五条断言。<sup class="cite"><a href="#ref-4">[4]</a></sup></p><aside class="sources"><div class="sources-label">来源</div><ul><li id="ref-4"><span class="cite-num">[4]</span><a href="https://how.complexsystems.fail/" target="_blank" rel="noopener noreferrer">How Complex Systems Fail (Richard I. Cook, 1998)</a></li></ul></aside></article><article class="entry"><div class="entry-header"><span class="pill">跨领域作品</span><h2>误判如何改写信任博弈</h2><p class="entry-orig-title">The Evolution of Trust</p><p class="entry-meta">Nicky Case · 2017</p></div><p>一部打开浏览器就能玩、自带多语种（含简体中文）的公有领域博弈论交互短篇，以 1914 年一战圣诞休战开场，让你亲手把“复读机”“永远欺骗”“永远合作”等策略丢进重复囚徒困境锦标赛。<sup class="cite"><a href="#ref-5">[5]</a></sup><sup class="cite"><a href="#ref-6">[6]</a></sup> 前半段验证了信任演化需要重复互动与非零和空间；真正和本期主题暗合的反转出现在后半段“Mistakes（误判）”一章——一旦给双方的沟通加入极少量噪声，原本无往不利的严苛“以牙还牙”立刻陷入死循环互相报复，反倒是懂得宽容一次失误的策略胜出，而噪声一旦过高，整个生态又会迅速滑向普遍不信任。<sup class="cite"><a href="#ref-6">[6]</a></sup> 作者的落脚点极克制：“规则决定了玩家的行为”，它把抽象的社会信任账本变成了 15 分钟内亲手可调的实验台。</p><h3 class="subhead">入口</h3><p>直接打开网页从头点玩，重点体验第 4 关锦标赛与第 5 关 “Mistakes” 里拖动噪声滑块观察生态翻转的瞬间。<sup class="cite"><a href="#ref-5">[5]</a></sup><sup class="cite"><a href="#ref-6">[6]</a></sup></p><aside class="sources"><div class="sources-label">来源</div><ul><li id="ref-5"><span class="cite-num">[5]</span><a href="https://ncase.me/trust/" target="_blank" rel="noopener noreferrer">The Evolution of Trust (Nicky Case, 2017)</a></li><li id="ref-6"><span class="cite-num">[6]</span><a href="https://github.com/ncase/trust" target="_blank" rel="noopener noreferrer">Source &amp; Translations (CC0)</a></li></ul></aside></article><article class="entry"><div class="entry-header"><span class="pill">跨领域作品</span><h2>把物理定律推成新句子</h2><p class="entry-orig-title">Baba Is You</p><p class="entry-meta">Arvi Teikari (Hempuli) · 2019</p></div><figure class="entry-figure"><img src="../assets/2026-12-19-v3/baba-is-you-rules.jpg" alt="《Baba Is You》初始关卡：BABA IS YOU、WALL IS STOP、FLAG IS WIN、ROCK IS PUSH 全部是可以推动重组的实体方块（Hempuli 官方截图）" loading="lazy"><figcaption>《Baba Is You》初始关卡：BABA IS YOU、WALL IS STOP、FLAG IS WIN、ROCK IS PUSH 全部是可以推动重组的实体方块（Hempuli 官方截图） · <a href="https://store.steampowered.com/app/736260/Baba_Is_You/" target="_blank" rel="noopener noreferrer">图片来源</a></figcaption></figure><p>源自 2017 年 Nordic Game Jam 冠军原型、横扫 IGF 最佳设计奖的独立解谜作，核心机制只有一句话：决定关卡物理定律的规则本身，就以实体文字方块的形式摆在房间里。<sup class="cite"><a href="#ref-7">[7]</a></sup> 推开 <code>WALL IS STOP</code>，墙壁立刻失去阻挡属性；把 <code>FLAG IS WIN</code> 改成 <code>ROCK IS WIN</code>，甚至把 <code>BABA IS YOU</code> 推成 <code>WALL IS YOU</code>，操纵主体、障碍物与胜利条件会在一瞬间彻底换位。<sup class="cite"><a href="#ref-7">[7]</a></sup> 它像一场可以亲手推着玩的博尔赫斯自指迷宫——没有剧情灌输，也不靠手速，全凭你识破“规则与对象身处同一平面”后那一秒的认知松动，随后 200 多关不断把这套极简语法推向反直觉深处。<sup class="cite"><a href="#ref-7">[7]</a></sup></p><h3 class="subhead">入口</h3><p>前 10–15 分钟玩通序章前四关（从图中的 00 关起），就能完整尝到“把规则拆了重写”的核心震撼。<sup class="cite"><a href="#ref-7">[7]</a></sup></p><aside class="sources"><div class="sources-label">来源</div><ul><li id="ref-7"><span class="cite-num">[7]</span><a href="https://store.steampowered.com/app/736260/Baba_Is_You/" target="_blank" rel="noopener noreferrer">Baba Is You (Hempuli Oy, 2019)</a></li><li id="ref-8"><span class="cite-num">[8]</span><a href="https://www.hempuli.com/baba/" target="_blank" rel="noopener noreferrer">Official Website</a></li></ul></aside></article>
+    </main>
+    <footer class="issue-footer">
+      <div class="issue-pager">
+        <span></span><a href="2026-12-19-v2.html">较早一期：2026-12-19-v2 →</a>
+      </div>
+      <div><a href="../index.html">返回归档列表</a></div>
+    </footer>
+  </div>
+</body>
+</html>
