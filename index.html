@@ -545,23 +545,162 @@ a:hover {
   font-size: 13px;
   color: var(--muted);
 }
+
+.entry-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.format-tag {
+  flex: none;
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.4;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--code-bg);
+  color: var(--muted);
+  border: 1px solid var(--rule);
+}
+
+.toc-tag {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  margin: 0 0 28px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-btn {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.filter-btn:hover {
+  border-color: var(--ink-soft);
+}
+
+.filter-btn.is-active {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+.filter-search {
+  flex: 1 1 170px;
+  min-width: 150px;
+  max-width: 240px;
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+.filter-search:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.filter-empty {
+  display: none;
+  margin: 24px 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
 </style>
 </head>
 <body>
   <div class="wrap">
     <header class="mast">
-      <p class="mast-kicker">WEEKLY CURATION · 共 2 期</p>
+      <p class="mast-kicker">WEEKLY CURATION · 共 2 期 · 10 条</p>
       <h1>每周推荐</h1>
       <p class="mast-lead">围绕重要问题筛选的信息、论文与跨领域作品。按时间倒序归档。</p>
     </header>
+    <div class="filter-bar" role="region" aria-label="筛选归档">
+      <div class="filter-tabs">
+        <button type="button" class="filter-btn is-active" data-filter="all">全部</button>
+        <button type="button" class="filter-btn" data-filter="tech">专业深水区</button>
+        <button type="button" class="filter-btn" data-filter="contra">边界·旧文</button>
+        <button type="button" class="filter-btn" data-filter="art">跨领域</button>
+      </div>
+      <input type="search" class="filter-search" id="archive-search" placeholder="搜索标题 / 作者 / 标签…" aria-label="搜索归档">
+    </div>
     <main>
-      <ol class="timeline">
-        <li class="issue-card"><div class="issue-card-meta"><time datetime="2026-12-19">2026-12-19</time><span class="issue-id-tag">2026-12-19-2</span></div><h2 class="issue-card-title"><a href="issues/2026-12-19-2.html">每周推荐｜2026-12-19</a></h2><ul class="issue-card-items"><li><span class="pill pill-tech">信息 · 文章</span><span>放弃以向量索引为主键</span></li><li><span class="pill pill-tech">论文</span><span>神经检索里的否定盲区</span></li><li><span class="pill pill-contra">边界 · 旧文</span><span>罚款即定价</span></li><li><span class="pill pill-art">跨领域作品</span><span>上帝是道家吗？</span></li><li><span class="pill pill-art">跨领域作品</span><span>金偶像谜案</span></li></ul></li><li class="issue-card"><div class="issue-card-meta"><time datetime="2026-12-19">2026-12-19</time></div><h2 class="issue-card-title"><a href="issues/2026-12-19.html">每周推荐｜2026-12-19</a></h2><ul class="issue-card-items"><li><span class="pill pill-tech">信息 · 文章</span><span>二值量化与乘积量化的工程取舍</span></li><li><span class="pill pill-tech">论文</span><span>嵌入向量的余弦相似度为何可能任意</span></li><li><span class="pill pill-contra">边界 · 旧文</span><span>自动化的反讽</span></li><li><span class="pill pill-art">跨领域作品</span><span>标准测试脑镜像《莉娜》</span></li><li><span class="pill pill-art">跨领域作品</span><span>巴别塔圣歌</span></li></ul></li>
+      <ol class="timeline" id="archive-timeline">
+        <li class="issue-card"><div class="issue-card-meta"><time datetime="2026-12-19">2026-12-19</time><span class="issue-id-tag">2026-12-19-2</span></div><h2 class="issue-card-title"><a href="issues/2026-12-19-2.html">每周推荐｜2026-12-19</a></h2><ul class="issue-card-items"><li data-tone="tech" data-search="放弃以向量索引为主键 rip, vector database rip, vector database dan harrison 6min 复盘"><span class="pill pill-tech">信息 · 文章</span><span><a href="issues/2026-12-19-2.html#item-1" style="color:inherit;text-decoration:none">放弃以向量索引为主键</a></span><span class="format-tag">6min 复盘</span></li><li data-tone="tech" data-search="神经检索里的否定盲区 nevir: negation in neural information retrieval nevir: negation in neural information retrieval orion weller; dawn lawrie; benjamin van durme eacl 论文"><span class="pill pill-tech">论文</span><span><a href="issues/2026-12-19-2.html#item-2" style="color:inherit;text-decoration:none">神经检索里的否定盲区</a></span><span class="format-tag">EACL 论文</span></li><li data-tone="contra" data-search="罚款即定价 a fine is a price a fine is a price uri gneezy; aldo rustichini 田野实验 pdf"><span class="pill pill-contra">边界 · 旧文</span><span><a href="issues/2026-12-19-2.html#item-3" style="color:inherit;text-decoration:none">罚款即定价</a></span><span class="format-tag">田野实验 PDF</span></li><li data-tone="art" data-search="上帝是道家吗？ is god a taoist? is god a taoist? raymond m. smullyan 15min 对话录"><span class="pill pill-art">跨领域作品</span><span><a href="issues/2026-12-19-2.html#item-4" style="color:inherit;text-decoration:none">上帝是道家吗？</a></span><span class="format-tag">15min 对话录</span></li><li data-tone="art" data-search="金偶像谜案 the case of the golden idol the case of the golden idol color gray games 免费 demo"><span class="pill pill-art">跨领域作品</span><span><a href="issues/2026-12-19-2.html#item-5" style="color:inherit;text-decoration:none">金偶像谜案</a></span><span class="format-tag">免费 Demo</span></li></ul></li><li class="issue-card"><div class="issue-card-meta"><time datetime="2026-12-19">2026-12-19</time></div><h2 class="issue-card-title"><a href="issues/2026-12-19.html">每周推荐｜2026-12-19</a></h2><ul class="issue-card-items"><li data-tone="tech" data-search="二值量化与乘积量化的工程取舍 better binary quantization (bbq) vs. product quantization better binary quantization (bbq) vs. product quantization benjamin trent 8min 工程文"><span class="pill pill-tech">信息 · 文章</span><span><a href="issues/2026-12-19.html#item-1" style="color:inherit;text-decoration:none">二值量化与乘积量化的工程取舍</a></span><span class="format-tag">8min 工程文</span></li><li data-tone="tech" data-search="嵌入向量的余弦相似度为何可能任意 is cosine-similarity of embeddings really about similarity? is cosine-similarity of embeddings really about similarity? harald steck; chaitanya ekanadham; nathan kallus 6页论文"><span class="pill pill-tech">论文</span><span><a href="issues/2026-12-19.html#item-2" style="color:inherit;text-decoration:none">嵌入向量的余弦相似度为何可能任意</a></span><span class="format-tag">6页论文</span></li><li data-tone="contra" data-search="自动化的反讽 ironies of automation ironies of automation lisanne bainbridge 5页 pdf"><span class="pill pill-contra">边界 · 旧文</span><span><a href="issues/2026-12-19.html#item-3" style="color:inherit;text-decoration:none">自动化的反讽</a></span><span class="format-tag">5页 PDF</span></li><li data-tone="art" data-search="标准测试脑镜像《莉娜》 lena lena qntm (sam hughes) 10min 短篇"><span class="pill pill-art">跨领域作品</span><span><a href="issues/2026-12-19.html#item-4" style="color:inherit;text-decoration:none">标准测试脑镜像《莉娜》</a></span><span class="format-tag">10min 短篇</span></li><li data-tone="art" data-search="巴别塔圣歌 chants of sennaar chants of sennaar rundisc (julien moya; thomas panuel) 免费 demo"><span class="pill pill-art">跨领域作品</span><span><a href="issues/2026-12-19.html#item-5" style="color:inherit;text-decoration:none">巴别塔圣歌</a></span><span class="format-tag">免费 Demo</span></li></ul></li>
       </ol>
+      <p class="filter-empty" id="filter-empty">没有匹配的条目。</p>
     </main>
     <footer class="site-foot">
       每周推荐静态归档 · 由 <code>editions/*.json</code> 编译生成
     </footer>
   </div>
+  <script>
+  (() => {
+    const btns = Array.from(document.querySelectorAll('.filter-btn'));
+    const input = document.getElementById('archive-search');
+    const cards = Array.from(document.querySelectorAll('#archive-timeline > .issue-card'));
+    const empty = document.getElementById('filter-empty');
+    let tone = 'all';
+    function apply() {
+      const q = (input.value || '').trim().toLowerCase();
+      let visibleCards = 0;
+      cards.forEach((card) => {
+        let shown = 0;
+        card.querySelectorAll('.issue-card-items > li').forEach((li) => {
+          const okTone = tone === 'all' || li.dataset.tone === tone;
+          const okQuery = !q || (li.dataset.search || '').includes(q);
+          const show = okTone && okQuery;
+          li.style.display = show ? '' : 'none';
+          if (show) shown += 1;
+        });
+        card.style.display = shown > 0 ? '' : 'none';
+        if (shown > 0) visibleCards += 1;
+      });
+      empty.style.display = visibleCards === 0 ? 'block' : 'none';
+    }
+    btns.forEach((btn) => btn.addEventListener('click', () => {
+      tone = btn.dataset.filter;
+      btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      apply();
+    }));
+    input.addEventListener('input', apply);
+  })();
+  </script>
 </body>
 </html>
