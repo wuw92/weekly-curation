@@ -11,13 +11,13 @@
   --ink-soft: #3f3a36;
   --muted: #78716c;
   --rule: #e7e5e4;
-  --accent: #9a3412;
-  --accent-soft: #fff7ed;
+  --accent: #1f6f78;
+  --accent-soft: #e4f4f5;
   --code-bg: #f5f5f4;
-  --cat-tech: #c2410c;
-  --cat-tech-bg: #ffedd5;
-  --cat-contra: #3559c7;
-  --cat-contra-bg: #ebf1ff;
+  --cat-tech: #9a6b16;
+  --cat-tech-bg: #fef3d6;
+  --cat-contra: #764d8f;
+  --cat-contra-bg: #f3ebf8;
   --cat-art: #1d7a56;
   --cat-art-bg: #e6f7ee;
   --serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
@@ -33,16 +33,50 @@
     --ink-soft: #d6d3d1;
     --muted: #a8a29e;
     --rule: #2e2b28;
-    --accent: #fb923c;
-    --accent-soft: #291e14;
+    --accent: #5ec2cc;
+    --accent-soft: #15292b;
     --code-bg: #262320;
-    --cat-tech: #fb923c;
-    --cat-tech-bg: #2e1f14;
-    --cat-contra: #8ab4f8;
-    --cat-contra-bg: #1b2338;
+    --cat-tech: #eab34b;
+    --cat-tech-bg: #2b2314;
+    --cat-contra: #c09ae0;
+    --cat-contra-bg: #251c2e;
     --cat-art: #52d1a0;
     --cat-art-bg: #152b22;
   }
+}
+
+.palette-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: -18px 0 24px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px dashed var(--rule);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.palette-btn {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--ink-soft);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-family: var(--sans);
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.palette-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
 }
 
 *, *::before, *::after {
@@ -541,6 +575,14 @@ a:hover {
       <a class="site-brand" href="../index.html">每周推荐</a>
       <a href="../index.html">← 全部期次</a>
     </nav>
+    <div class="palette-bar" id="palette-bar" aria-label="临时配色切换">
+      <span>配色预览：</span>
+      <button type="button" class="palette-btn active" data-palette="mineral">1 矿物金紫绿</button>
+      <button type="button" class="palette-btn" data-palette="celadon">2 青瓷茶褐绿</button>
+      <button type="button" class="palette-btn" data-palette="botanical">3 玫瑰草绿紫</button>
+      <button type="button" class="palette-btn" data-palette="teahouse">4 抹茶焙茶青</button>
+      <button type="button" class="palette-btn" data-palette="seasalt">5 海盐梅紫榄</button>
+    </div>
     <header class="mast">
       <p class="mast-kicker">2026-12-19 · 5 条</p>
       <h1>每周推荐｜2026-12-19</h1>
@@ -557,5 +599,46 @@ a:hover {
       <div><a href="../index.html">返回归档列表</a></div>
     </footer>
   </div>
+  <script>
+  (() => {
+    const PALETTES = {
+      mineral: {
+        light: { "--accent": "#1f6f78", "--accent-soft": "#e4f4f5", "--cat-tech": "#9a6b16", "--cat-tech-bg": "#fef3d6", "--cat-contra": "#764d8f", "--cat-contra-bg": "#f3ebf8", "--cat-art": "#1d7a56", "--cat-art-bg": "#e6f7ee" },
+        dark:  { "--accent": "#5ec2cc", "--accent-soft": "#15292b", "--cat-tech": "#eab34b", "--cat-tech-bg": "#2b2314", "--cat-contra": "#c09ae0", "--cat-contra-bg": "#251c2e", "--cat-art": "#52d1a0", "--cat-art-bg": "#152b22" }
+      },
+      celadon: {
+        light: { "--accent": "#1f6f78", "--accent-soft": "#e4f4f5", "--cat-tech": "#1f6f78", "--cat-tech-bg": "#e4f4f5", "--cat-contra": "#7a5244", "--cat-contra-bg": "#f5ebe7", "--cat-art": "#1d7a56", "--cat-art-bg": "#e6f7ee" },
+        dark:  { "--accent": "#5ec2cc", "--accent-soft": "#15292b", "--cat-tech": "#5ec2cc", "--cat-tech-bg": "#15292b", "--cat-contra": "#cfa191", "--cat-contra-bg": "#2b1f1b", "--cat-art": "#52d1a0", "--cat-art-bg": "#152b22" }
+      },
+      botanical: {
+        light: { "--accent": "#8f485c", "--accent-soft": "#f8eaee", "--cat-tech": "#9d4b63", "--cat-tech-bg": "#fae9ee", "--cat-contra": "#4b6b58", "--cat-contra-bg": "#eaf2ed", "--cat-art": "#6c5694", "--cat-art-bg": "#f1edf8" },
+        dark:  { "--accent": "#e08fa6", "--accent-soft": "#2d1a20", "--cat-tech": "#e596ad", "--cat-tech-bg": "#2f1b21", "--cat-contra": "#8cc2a2", "--cat-contra-bg": "#19261f", "--cat-art": "#b8a3e0", "--cat-art-bg": "#221c2e" }
+      },
+      teahouse: {
+        light: { "--accent": "#4d7033", "--accent-soft": "#edf4e7", "--cat-tech": "#4d7033", "--cat-tech-bg": "#edf4e7", "--cat-contra": "#855c3c", "--cat-contra-bg": "#f6eee6", "--cat-art": "#425b76", "--cat-art-bg": "#ebf0f5" },
+        dark:  { "--accent": "#95c470", "--accent-soft": "#1c2616", "--cat-tech": "#95c470", "--cat-tech-bg": "#1c2616", "--cat-contra": "#d4a67d", "--cat-contra-bg": "#2b2118", "--cat-art": "#8fb2d6", "--cat-art-bg": "#19222b" }
+      },
+      seasalt: {
+        light: { "--accent": "#237878", "--accent-soft": "#e5f4f4", "--cat-tech": "#237878", "--cat-tech-bg": "#e5f4f4", "--cat-contra": "#864c72", "--cat-contra-bg": "#f6ebf2", "--cat-art": "#6e7322", "--cat-art-bg": "#f3f4e3" },
+        dark:  { "--accent": "#61c9c9", "--accent-soft": "#142929", "--cat-tech": "#61c9c9", "--cat-tech-bg": "#142929", "--cat-contra": "#d694bf", "--cat-contra-bg": "#2b1a25", "--cat-art": "#c3c965", "--cat-art-bg": "#262714" }
+      }
+    };
+    const root = document.documentElement;
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const btns = Array.from(document.querySelectorAll(".palette-btn"));
+    let current = localStorage.getItem("wc_palette") || "mineral";
+    if (!PALETTES[current]) current = "mineral";
+    function apply(name) {
+      current = name;
+      const vars = PALETTES[name][mq.matches ? "dark" : "light"];
+      for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
+      btns.forEach(b => b.classList.toggle("active", b.dataset.palette === name));
+      try { localStorage.setItem("wc_palette", name); } catch (_) {}
+    }
+    btns.forEach(b => b.addEventListener("click", () => apply(b.dataset.palette)));
+    mq.addEventListener("change", () => apply(current));
+    apply(current);
+  })();
+  </script>
 </body>
 </html>
