@@ -8,12 +8,18 @@
   --bg: #faf9f6;
   --surface: #ffffff;
   --ink: #1c1917;
-  --ink-soft: #44403c;
+  --ink-soft: #3f3a36;
   --muted: #78716c;
   --rule: #e7e5e4;
   --accent: #9a3412;
   --accent-soft: #fff7ed;
   --code-bg: #f5f5f4;
+  --cat-tech: #9a3412;
+  --cat-tech-bg: #fff7ed;
+  --cat-contra: #334155;
+  --cat-contra-bg: #f1f5f9;
+  --cat-art: #2d5a43;
+  --cat-art-bg: #eef7f1;
   --serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -30,6 +36,12 @@
     --accent: #fb923c;
     --accent-soft: #291e14;
     --code-bg: #262320;
+    --cat-tech: #fb923c;
+    --cat-tech-bg: #291e14;
+    --cat-contra: #94a3b8;
+    --cat-contra-bg: #1e242c;
+    --cat-art: #6ee7b7;
+    --cat-art-bg: #162620;
   }
 }
 
@@ -215,16 +227,91 @@ a:hover {
   display: inline-block;
   font-size: 11.5px;
   line-height: 1.4;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 500;
 }
 
+.pill-tech {
+  background: var(--cat-tech-bg);
+  color: var(--cat-tech);
+}
+
+.pill-contra {
+  background: var(--cat-contra-bg);
+  color: var(--cat-contra);
+}
+
+.pill-art {
+  background: var(--cat-art-bg);
+  color: var(--cat-art);
+}
+
+.issue-toc {
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+.issue-toc-label {
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.issue-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.issue-toc li a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.issue-toc li a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.toc-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  flex: none;
+}
+
+.toc-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex: none;
+  transform: translateY(-2px);
+  background: var(--accent);
+}
+
+.toc-dot-tech { background: var(--cat-tech); }
+.toc-dot-contra { background: var(--cat-contra); }
+.toc-dot-art { background: var(--cat-art); }
+
 .entry {
   padding: 32px 0;
   border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 20px;
 }
 
 .entry:last-of-type {
@@ -232,7 +319,7 @@ a:hover {
 }
 
 .entry-header {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .entry-header .pill {
@@ -245,6 +332,68 @@ a:hover {
   line-height: 1.32;
   margin: 0 0 6px;
   font-weight: 700;
+}
+
+.entry h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.entry h2 a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.ext-arrow {
+  font-family: var(--sans);
+  font-size: 0.68em;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 5px;
+  vertical-align: 0.12em;
+}
+
+.entry h2 a:hover .ext-arrow {
+  color: var(--accent);
+}
+
+.entry-context {
+  margin: 0 0 18px !important;
+  padding: 8px 12px;
+  border-left: 2.5px solid var(--rule);
+  background: var(--code-bg);
+  border-radius: 0 6px 6px 0;
+  font-size: 13.8px;
+  line-height: 1.65;
+  color: var(--muted) !important;
+}
+
+.entry-start {
+  margin: 18px 0 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.field-tag {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+  margin-right: 6px;
+}
+
+.entry-start .field-tag {
+  margin-right: 0;
+  color: var(--accent);
 }
 
 .entry-orig-title {
@@ -393,16 +542,17 @@ a:hover {
       <a href="../index.html">← 全部期次</a>
     </nav>
     <header class="mast">
-      <p class="mast-kicker">2026-12-19</p>
+      <p class="mast-kicker">2026-12-19 · 5 条</p>
       <h1>每周推荐｜2026-12-19</h1>
-      <p class="mast-lead">本期问题：当大规模向量检索从内存走向 SSD 与对象存储，算法层的低比特量化与图遍历优化为什么常在真实硬件层级上撞墙，瓶颈又会如何迁移？</p>
+      
     </header>
+    <nav class="issue-toc" aria-label="本期目录"><div class="issue-toc-label">本期目录</div><ol><li><a href="#item-1"><span class="toc-num">01</span><span class="toc-dot toc-dot-tech" aria-hidden="true"></span><span>二值量化与乘积量化的工程取舍</span></a></li><li><a href="#item-2"><span class="toc-num">02</span><span class="toc-dot toc-dot-tech" aria-hidden="true"></span><span>嵌入向量的余弦相似度为何可能任意</span></a></li><li><a href="#item-3"><span class="toc-num">03</span><span class="toc-dot toc-dot-contra" aria-hidden="true"></span><span>自动化的反讽</span></a></li><li><a href="#item-4"><span class="toc-num">04</span><span class="toc-dot toc-dot-art" aria-hidden="true"></span><span>标准测试脑镜像《莉娜》</span></a></li><li><a href="#item-5"><span class="toc-num">05</span><span class="toc-dot toc-dot-art" aria-hidden="true"></span><span>巴别塔圣歌</span></a></li></ol></nav>
     <main>
-      <article class="entry"><div class="entry-header"><span class="pill">信息 · 文章</span><h2>百亿向量检索的带宽账本</h2><p class="entry-orig-title">ANN v3: 200ms p99 query latency over 100 billion vectors</p><p class="entry-meta">Nathan VanBenschoten（turbopuffer） · 2026</p></div><h3 class="subhead">讲什么</h3><p>作者借用算术强度（Roofline）模型拆解 200 TiB <code>f16</code> 百亿向量检索：原始距离计算接近向量点积，字节复用极低，本质受限于存储层级带宽。<sup class="cite"><a href="#ref-1">[1]</a></sup> 文中用 SPFresh 分层聚类将冷查询的对象存储往返限定在树高内，再叠加 1-bit RaBitQ 量化与理论误差界剪枝，使上层聚类树常驻 L3 缓存、量化叶子常驻内存，仅对不到 1% 的候选从 NVMe SSD 并发回读全精度向量精排。<sup class="cite"><a href="#ref-1">[1]</a></sup></p><h3 class="subhead">为什么值得看</h3><p>最有启发的并非单一技巧，而是后半段的瓶颈翻转：作者指出，RaBitQ 的压缩与位复用将算术强度推高 64 倍，系统理论吞吐虽从 100 QPS 跃升至 10,000 QPS，生产负载却在约 1,000 QPS 处从带宽受限转为计算受限，连 AVX2 缺少硬件 popcount 都成了实际阻力。<sup class="cite"><a href="#ref-1">[1]</a></sup> 在我看来，这提醒工程判断不能孤立看待量化收益——压低 I/O 之后，算力与指令集账单会立刻浮出水面。</p><h3 class="subhead">从哪里开始</h3><p>直接看“Identifying the bottleneck”与“...to end up compute-bound...”两节的层级带宽估算表，对照手头系统的 I/O 与 CPU 配比。</p><aside class="sources"><div class="sources-label">来源</div><ul><li id="ref-1"><span class="cite-num">[1]</span><a href="https://turbopuffer.com/blog/ann-v3" target="_blank" rel="noopener noreferrer">ANN v3: 200ms p99 query latency over 100 billion vectors</a></li></ul></aside></article><article class="entry"><div class="entry-header"><span class="pill">论文</span><h2>让图遍历对齐 SSD 的异步流水线</h2><p class="entry-orig-title">Achieving Low-Latency Graph-Based Vector Search via Aligning Best-First Search Algorithm with SSD</p><p class="entry-meta">Hao Guo, Youyou Lu（清华大学，OSDI &#x27;25） · 2025</p></div><h3 class="subhead">讲什么</h3><p>论文分析磁盘图索引（如 DiskANN）延迟远高于内存 Vamana 的根因：最佳优先搜索按步串行执行“计算—同步批量 I/O”，既无法重叠计算与读盘，又因等待慢 I/O 拖低 SSD 流水线利用率。<sup class="cite"><a href="#ref-2">[2]</a></sup> 作者据此提出 PipeANN：利用图中多路径可达性与候选池的伪依赖，打破跨步严格顺序以异步填充流水线，再通过逼近阶段窄流水、收敛阶段动态扩宽并限制未探索邻居积压，在十亿级数据集上将延迟降至 DiskANN 的 35.0%。<sup class="cite"><a href="#ref-2">[2]</a></sup></p><h3 class="subhead">为什么值得看</h3><p>相比直接放弃图索引改走聚类树，它给出了另一条进攻线索：瓶颈未必在图结构本身，而在于把内存时代的同步遍历习惯照搬到了异步 SSD 上。<sup class="cite"><a href="#ref-2">[2]</a></sup> 作者也明确交代了适用边界——投机 I/O 会增加总盘读量，在 0.99 极高召回下吞吐反而不如重排数据布局的 Starling，这恰好标出了低延迟与高吞吐之间的硬约束。<sup class="cite"><a href="#ref-2">[2]</a></sup></p><h3 class="subhead">从哪里开始</h3><p>先读第 2.2 节对最佳优先搜索与 SSD 错配的拆解，再看第 4 节算法 2 中动态调整流水线宽度的两阶段设计。</p><aside class="sources"><div class="sources-label">来源</div><ul><li id="ref-2"><span class="cite-num">[2]</span><a href="https://www.usenix.org/conference/osdi25/presentation/guo" target="_blank" rel="noopener noreferrer">Achieving Low-Latency Graph-Based Vector Search via Aligning Best-First Search Algorithm with SSD</a></li></ul></aside></article><article class="entry"><div class="entry-header"><span class="pill">跨领域作品</span><h2>记忆女神图集</h2><p class="entry-orig-title">Bilderatlas Mnemosyne</p><p class="entry-meta">Aby Warburg · 1927–1929</p></div><h3 class="subhead">讲什么</h3><p>德国艺术史家瓦尔堡晚年未竟的视觉研究工程：他在覆着黑麻布的木板上钉入照片、复制品、图表、明信片与报刊剪报，随思考推进反复撤换与重排图像集群，逝世后留下的最终拍摄版共 63 块展板、971 件图像。<sup class="cite"><a href="#ref-3">[3]</a></sup></p><h3 class="subhead">为什么值得看</h3><p>它刻意放弃单一编年或封闭类目，让跨时代、跨媒介的图像在黑色底板上直接并置，使观看者在空间邻近与留白中自己察觉图像间的呼应与张力。<sup class="cite"><a href="#ref-3">[3]</a></sup> 这种以“未完成”和“可重排”为常态的观看方式，本身具有独特的视觉感染力与开放性。</p><h3 class="subhead">从哪里开始</h3><p>在瓦尔堡研究院档案页对照 1928 至 1929 年三次拍摄的展板演变，或进入虚拟展览放大浏览几块相邻展板的图像排布。</p><aside class="sources"><div class="sources-label">来源</div><ul><li id="ref-3"><span class="cite-num">[3]</span><a href="https://warburg.sas.ac.uk/library-collections/warburg-institute-archive/bilderatlas-mnemosyne" target="_blank" rel="noopener noreferrer">Bilderatlas Mnemosyne | The Warburg Institute</a></li></ul></aside></article>
+      <article class="entry" id="item-1"><div class="entry-header"><span class="pill pill-tech">信息 · 文章</span><h2><a href="https://www.elastic.co/search-labs/blog/bit-vectors-elasticsearch-bbq-vs-pq" target="_blank" rel="noopener noreferrer">二值量化与乘积量化的工程取舍<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">Better Binary Quantization (BBQ) vs. Product Quantization</p><p class="entry-meta">Benjamin Trent，2024</p></div><p class="entry-context"><span class="field-tag">关联</span>面向向量数据库与大规模高维检索中的内存压缩与延迟权衡。</p><p>2024 年 11 月，Lucene 开发者在 Java 原型中对照了 32 倍压缩档位的乘积量化（PQ，未启用高算力开销的 OPQ）与改良二值量化（BBQ）。在 384 维窄空间模型 e5-small-v2（52.2 万条）与 Cohere v3（3000 万条）上，BBQ 凭单质心归一化与 int4 非对称查询，在同等召回下量化快 10–50 倍、查询快 2–4 倍；补足末尾校正项后，在 Cohere v2 内积空间同样优于 PQ。</p><div class="entry-start"><span class="field-tag">入口</span><div>先看「Well, what were the results?」三组对照表（e5small、CohereV3 30M 与内积检索），再扫文末决策矩阵图。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://www.elastic.co/search-labs/blog/bit-vectors-elasticsearch-bbq-vs-pq" target="_blank" rel="noopener noreferrer">Elastic Search Labs ↗</a></li></ul></aside></article><article class="entry" id="item-2"><div class="entry-header"><span class="pill pill-tech">论文</span><h2><a href="https://arxiv.org/abs/2403.05440" target="_blank" rel="noopener noreferrer">嵌入向量的余弦相似度为何可能任意<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">Is Cosine-Similarity of Embeddings Really About Similarity?</p><p class="entry-meta">Harald Steck、Chaitanya Ekanadham、Nathan Kallus，2024</p></div><p class="entry-context"><span class="field-tag">关联</span>面向语义搜索与向量检索中默认采用余弦相似度衡量语义接近度的前提假设。</p><p>向量检索常在点积训练出嵌入后取余弦相似度。该 2024 年论文在线性矩阵分解闭式解上证明：当 L2 正则作用于乘积矩阵（等价于输入去噪或 dropout）时，隐维的任意对角缩放不改变点积，却会让余弦相似度不唯一，甚至令不同物品两两正交；分别正则左右矩阵时结果虽唯一，也由正则项隐式决定。作者据此警示，深度模型多层叠加正则化会令该自由度更难察觉。</p><div class="entry-start"><span class="field-tag">入口</span><div>精读第 2 节式 (1)–(4) 推导，以及第 3–4 节的 Figure 1（2 万用户×1000 物品模拟聚类对照）与替代做法。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://arxiv.org/abs/2403.05440" target="_blank" rel="noopener noreferrer">arXiv ↗</a></li><li><a href="https://arxiv.org/html/2403.05440v1" target="_blank" rel="noopener noreferrer">arXiv HTML 全文 ↗</a></li></ul></aside></article><article class="entry" id="item-3"><div class="entry-header"><span class="pill pill-contra">边界 · 旧文</span><h2><a href="https://gwern.net/doc/sociology/technology/1983-bainbridge.pdf" target="_blank" rel="noopener noreferrer">自动化的反讽<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">Ironies of Automation</p><p class="entry-meta">Lisanne Bainbridge，1983</p></div><p class="entry-context"><span class="field-tag">关联</span>对应你近期《反脆弱》读书笔记中关于高可用系统设计及工程师在工具迭代下能力退化的讨论。</p><p>这篇 5 页论文拆解了工业控制自动化中的结构悖论：常规操作交给机器后，设计师仍把无法自动化的异常接管与监控留给人类。日常操练消失，操作员的手感与过程心智模型随之退化，出事时却要在时间压力下处理最罕见的故障；人类对低频信号的专注又难超半小时，要求人实时核验“因人算不过才引入的机器”，本身即构成死结。</p><div class="entry-start"><span class="field-tag">入口</span><div>全文仅 5 页（约 10–15 分钟读完），重点看 1.1 节三类退化（手动技能、认知技能、监控）与 2.1 节“自动化掩盖故障趋势”。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://gwern.net/doc/sociology/technology/1983-bainbridge.pdf" target="_blank" rel="noopener noreferrer">Automatica 原文 PDF（gwern.net 存档） ↗</a></li><li><a href="https://www.sciencedirect.com/science/article/pii/0005109883900468" target="_blank" rel="noopener noreferrer">ScienceDirect（DOI: 10.1016/0005-1098(83)90046-8） ↗</a></li></ul></aside></article><article class="entry" id="item-4"><div class="entry-header"><span class="pill pill-art">跨领域作品</span><h2><a href="https://qntm.org/mmacevedo" target="_blank" rel="noopener noreferrer">标准测试脑镜像《莉娜》<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">Lena</p><p class="entry-meta">qntm（Sam Hughes），2021</p></div><p>全文写成一篇 2070 年代的维基百科词条，记录史上首个可运行的人脑快照 MMAcevedo（标题典出图像处理测试图 Lenna）。法院裁定本体无权控制副本后，数百万实例被并发投入各类任务；运维方将虚拟日期固定在 2033 年并谎称本体健在以维持配合，直到几十年后语言演变，该镜像因“语境漂移”逐渐难以理解现代指令。</p><div class="entry-start"><span class="field-tag">入口</span><div>网页免费直读，全文约 10 分钟；重点看「Motivation」与「Workloads」两节，以及文末「See also」词条列表。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://qntm.org/mmacevedo" target="_blank" rel="noopener noreferrer">Things Of Interest（全文免费可读） ↗</a></li></ul></aside></article><article class="entry" id="item-5"><div class="entry-header"><span class="pill pill-art">跨领域作品</span><h2><a href="https://store.steampowered.com/app/1931770/Chants_of_Sennaar/" target="_blank" rel="noopener noreferrer">巴别塔圣歌<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">Chants of Sennaar</p><p class="entry-meta">Rundisc（Julien Moya、Thomas Panuel），2023</p></div><figure class="entry-figure"><a href="../assets/2026-12-19/chants-of-sennaar-glyphs.jpg" target="_blank" rel="noopener noreferrer"><img src="../assets/2026-12-19/chants-of-sennaar-glyphs.jpg" alt="《Chants of Sennaar》塔层拱廊中的表意文字对话界面（Focus Entertainment 官方截图）" loading="lazy"></a><figcaption>《Chants of Sennaar》塔层拱廊中的表意文字对话界面（Focus Entertainment 官方截图） · <a href="https://www.focus-entmt.com/en/games/chants-of-sennaar" target="_blank" rel="noopener noreferrer">图片来源</a></figcaption></figure><p>玩家扮演旅人攀登一座由五个隔绝族群占据的高塔，各层通行一套互不相通的表意文字，从主谓宾语序、复数叠词或前后缀标记，到偏旁部首皆各自独立。游戏不提供翻译对照表，只能观察路人的手势、壁画与建筑标识在笔记中写下猜测词义，攒够线索后通过图画配对验证锁定词条；随层数升高，还需利用各层终端在两套已破译的语法之间互相转译，打通原本断联的塔层。</p><div class="entry-start"><span class="field-tag">入口</span><div>Steam 提供免费试玩 Demo（约 15–30 分钟即可完整体验第一层文字破译与笔记验证循环）；2025 年 8 月亦已登陆 iOS / Android。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://store.steampowered.com/app/1931770/Chants_of_Sennaar/" target="_blank" rel="noopener noreferrer">Steam 商店页（含免费 Demo） ↗</a></li><li><a href="https://www.focus-entmt.com/en/games/chants-of-sennaar" target="_blank" rel="noopener noreferrer">Focus Entertainment 官方页 ↗</a></li></ul></aside></article>
     </main>
     <footer class="issue-footer">
       <div class="issue-pager">
-        <a href="2026-12-19-v2.html">← 较新一期：2026-12-19-v2</a><a href="2026-12-12.html">较早一期：2026-12-12 →</a>
+        <span></span><span></span>
       </div>
       <div><a href="../index.html">返回归档列表</a></div>
     </footer>

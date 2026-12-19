@@ -8,12 +8,18 @@
   --bg: #faf9f6;
   --surface: #ffffff;
   --ink: #1c1917;
-  --ink-soft: #44403c;
+  --ink-soft: #3f3a36;
   --muted: #78716c;
   --rule: #e7e5e4;
   --accent: #9a3412;
   --accent-soft: #fff7ed;
   --code-bg: #f5f5f4;
+  --cat-tech: #9a3412;
+  --cat-tech-bg: #fff7ed;
+  --cat-contra: #334155;
+  --cat-contra-bg: #f1f5f9;
+  --cat-art: #2d5a43;
+  --cat-art-bg: #eef7f1;
   --serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -30,6 +36,12 @@
     --accent: #fb923c;
     --accent-soft: #291e14;
     --code-bg: #262320;
+    --cat-tech: #fb923c;
+    --cat-tech-bg: #291e14;
+    --cat-contra: #94a3b8;
+    --cat-contra-bg: #1e242c;
+    --cat-art: #6ee7b7;
+    --cat-art-bg: #162620;
   }
 }
 
@@ -215,16 +227,91 @@ a:hover {
   display: inline-block;
   font-size: 11.5px;
   line-height: 1.4;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 500;
 }
 
+.pill-tech {
+  background: var(--cat-tech-bg);
+  color: var(--cat-tech);
+}
+
+.pill-contra {
+  background: var(--cat-contra-bg);
+  color: var(--cat-contra);
+}
+
+.pill-art {
+  background: var(--cat-art-bg);
+  color: var(--cat-art);
+}
+
+.issue-toc {
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+.issue-toc-label {
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.issue-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.issue-toc li a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.issue-toc li a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.toc-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  flex: none;
+}
+
+.toc-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex: none;
+  transform: translateY(-2px);
+  background: var(--accent);
+}
+
+.toc-dot-tech { background: var(--cat-tech); }
+.toc-dot-contra { background: var(--cat-contra); }
+.toc-dot-art { background: var(--cat-art); }
+
 .entry {
   padding: 32px 0;
   border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 20px;
 }
 
 .entry:last-of-type {
@@ -232,7 +319,7 @@ a:hover {
 }
 
 .entry-header {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .entry-header .pill {
@@ -245,6 +332,68 @@ a:hover {
   line-height: 1.32;
   margin: 0 0 6px;
   font-weight: 700;
+}
+
+.entry h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.entry h2 a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.ext-arrow {
+  font-family: var(--sans);
+  font-size: 0.68em;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 5px;
+  vertical-align: 0.12em;
+}
+
+.entry h2 a:hover .ext-arrow {
+  color: var(--accent);
+}
+
+.entry-context {
+  margin: 0 0 18px !important;
+  padding: 8px 12px;
+  border-left: 2.5px solid var(--rule);
+  background: var(--code-bg);
+  border-radius: 0 6px 6px 0;
+  font-size: 13.8px;
+  line-height: 1.65;
+  color: var(--muted) !important;
+}
+
+.entry-start {
+  margin: 18px 0 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.field-tag {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+  margin-right: 6px;
+}
+
+.entry-start .field-tag {
+  margin-right: 0;
+  color: var(--accent);
 }
 
 .entry-orig-title {
@@ -389,13 +538,13 @@ a:hover {
 <body>
   <div class="wrap">
     <header class="mast">
-      <p class="mast-kicker">WEEKLY CURATION · 共 8 期</p>
+      <p class="mast-kicker">WEEKLY CURATION · 共 1 期</p>
       <h1>每周推荐</h1>
       <p class="mast-lead">围绕重要问题筛选的信息、论文与跨领域作品。按时间倒序归档。</p>
     </header>
     <main>
       <ol class="timeline">
-        <li class="issue-card"><div class="issue-card-meta"><time datetime="2026-12-19">2026-12-19</time><span class="issue-id-tag">2026-12-19-v3</span></div><h2 class="issue-card-title"><a href="issues/2026-12-19-v3.html">每周推荐｜2026-12-19</a></h2><ul class="issue-card-items"><li><span class="pill">信息 · 文章</span><span>二值量化与乘积量化的工程取舍</span></li><li><span class="pill">论文</span><span>嵌入向量的余弦相似度为何可能任意</span></li><li><span class="pill">边界 · 旧文</span><span>自动化的反讽</span></li><li><span class="pill">跨领域作品</span><span>标准测试脑镜像《莉娜》</span></li><li><span class="pill">跨领域作品</span><span>巴别塔圣歌</span></li></ul></li><li class="issue-card"><div class="issue-card-meta"><time datetime="2026-12-19">2026-12-19</time><span class="issue-id-tag">2026-12-19-v2</span></div><h2 class="issue-card-title"><a href="issues/2026-12-19-v2.html">每周推荐｜2026-12-19</a></h2><p class="issue-card-question">本期问题：当单一向量表示与“拿来即用”的融合规则在真实检索里失效，哪里是数学上的硬上限，哪里又是结构设计的破局点？</p><ul class="issue-card-items"><li><span class="pill">信息 · 文章</span><span>别把 RRF 当混合检索终点</span></li><li><span class="pill">论文</span><span>单向量嵌入的几何上限</span></li><li><span class="pill">跨领域作品</span><span>死在时间切片里的保险账本</span></li></ul></li><li class="issue-card"><div class="issue-card-meta"><time datetime="2026-12-19">2026-12-19</time></div><h2 class="issue-card-title"><a href="issues/2026-12-19.html">每周推荐｜2026-12-19</a></h2><p class="issue-card-question">本期问题：当大规模向量检索从内存走向 SSD 与对象存储，算法层的低比特量化与图遍历优化为什么常在真实硬件层级上撞墙，瓶颈又会如何迁移？</p><ul class="issue-card-items"><li><span class="pill">信息 · 文章</span><span>百亿向量检索的带宽账本</span></li><li><span class="pill">论文</span><span>让图遍历对齐 SSD 的异步流水线</span></li><li><span class="pill">跨领域作品</span><span>记忆女神图集</span></li></ul></li><li class="issue-card"><div class="issue-card-meta"><time datetime="2026-12-12">2026-12-12</time></div><h2 class="issue-card-title"><a href="issues/2026-12-12.html">每周推荐｜2026-12-12</a></h2><p class="issue-card-question">本期围绕一个现实问题展开：当社会试图走出熟人道德、转向现代法治与显性激励时，治理能力如何从无到有，显性赏罚又在什么边界上反而会侵蚀公共信任？</p><ul class="issue-card-items"><li><span class="pill">信息 · 文章</span><span>1. 如何建构现代国家能力</span></li><li><span class="pill">论文</span><span>2. 为自利者设计的政策为何会侵蚀“道德情操”</span></li><li><span class="pill">跨领域作品</span><span>3. 堤</span></li></ul></li><li class="issue-card"><div class="issue-card-meta"><time datetime="2026-12-05">2026-12-05</time></div><h2 class="issue-card-title"><a href="issues/2026-12-05.html">每周推荐｜2026-12-05</a></h2><p class="issue-card-question">本期围绕一个共通问题选材：在制度规则、历史规律与体验设计中，如何分辨哪些结构在现实条件下真正成立，哪些只是事后拼凑或目标驱动制造的假象。</p><ul class="issue-card-items"><li><span class="pill">信息 · 文章</span><span>强人背后的法学家</span></li><li><span class="pill">论文</span><span>伪数学与回测过拟合</span></li><li><span class="pill">跨领域作品</span><span>无目的的声景孤岛</span></li></ul></li><li class="issue-card"><div class="issue-card-meta"><time datetime="2026-11-29">2026-11-29</time></div><h2 class="issue-card-title"><a href="issues/2026-11-29.html">每周推荐｜2026-11-29</a></h2><p class="issue-card-question">本期问题：向量搜索的重要突破，何时来自更好的算法，何时来自重新认识数据与真实系统的约束？</p><ul class="issue-card-items"><li><span class="pill">信息 · 文章</span><span>让数据挑战理论的优先权</span></li><li><span class="pill">论文</span><span>索引快，还要能长期保持快</span></li><li><span class="pill">跨领域作品</span><span>知道是人造的，仍然身在其中</span></li></ul></li><li class="issue-card"><div class="issue-card-meta"><time datetime="2026-11-28">2026-11-28</time></div><h2 class="issue-card-title"><a href="issues/2026-11-28.html">每周推荐｜2026-11-28</a></h2><p class="issue-card-question">本期问题：向量搜索找到“更近”的结果，何时才算帮助用户理解并解决了问题？</p><ul class="issue-card-items"><li><span class="pill">信息 · 文章</span><span>相关性不是文档的固定属性</span></li><li><span class="pill">论文</span><span>模型之外，评测也有盲区</span></li><li><span class="pill">跨领域作品</span><span>一把椅子，三种存在</span></li></ul></li><li class="issue-card"><div class="issue-card-meta"><time datetime="2026-11-22">2026-11-22</time></div><h2 class="issue-card-title"><a href="issues/2026-11-22.html">每周推荐｜2026-11-22</a></h2><p class="issue-card-question">本期问题：把个人经验整合进 Agent 时，怎样保留依据，并判断新增机制是否真的有用？</p><ul class="issue-card-items"><li><span class="pill">信息 · 文章</span><span>先判断是否需要 Agent</span></li><li><span class="pill">论文</span><span>记忆里的事实与推断</span></li><li><span class="pill">跨领域作品</span><span>数据也可以是一封信</span></li></ul></li>
+        <li class="issue-card"><div class="issue-card-meta"><time datetime="2026-12-19">2026-12-19</time></div><h2 class="issue-card-title"><a href="issues/2026-12-19.html">每周推荐｜2026-12-19</a></h2><ul class="issue-card-items"><li><span class="pill pill-tech">信息 · 文章</span><span>二值量化与乘积量化的工程取舍</span></li><li><span class="pill pill-tech">论文</span><span>嵌入向量的余弦相似度为何可能任意</span></li><li><span class="pill pill-contra">边界 · 旧文</span><span>自动化的反讽</span></li><li><span class="pill pill-art">跨领域作品</span><span>标准测试脑镜像《莉娜》</span></li><li><span class="pill pill-art">跨领域作品</span><span>巴别塔圣歌</span></li></ul></li>
       </ol>
     </main>
     <footer class="site-foot">
