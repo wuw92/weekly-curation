@@ -17,9 +17,9 @@
   --cat-tech: #8a5a00;
   --cat-tech-bg: #fce5a8;
   --cat-tech-bd: #e6c26b;
-  --cat-contra: #6e348c;
-  --cat-contra-bg: #ead7f5;
-  --cat-contra-bd: #cfa9e3;
+  --cat-contra: #6b21a8;
+  --cat-contra-bg: #e5c8fa;
+  --cat-contra-bd: #bc86e6;
   --cat-art: #126b4a;
   --cat-art-bg: #cdeee0;
   --cat-art-bd: #8fd4b8;
@@ -42,47 +42,13 @@
     --cat-tech: #f5c45e;
     --cat-tech-bg: #3b2d12;
     --cat-tech-bd: #705520;
-    --cat-contra: #d2a8f0;
-    --cat-contra-bg: #321f40;
-    --cat-contra-bd: #623d7d;
+    --cat-contra: #dfb6ff;
+    --cat-contra-bg: #3b2050;
+    --cat-contra-bd: #7c49a3;
     --cat-art: #64dfa8;
     --cat-art-bg: #133628;
     --cat-art-bd: #28694f;
   }
-}
-
-.palette-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin: -18px 0 24px;
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: var(--surface);
-  border: 1px dashed var(--rule);
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.palette-btn {
-  appearance: none;
-  border: 1px solid var(--rule);
-  background: var(--bg);
-  color: var(--ink-soft);
-  border-radius: 999px;
-  padding: 3px 10px;
-  font-size: 12px;
-  font-family: var(--sans);
-  cursor: pointer;
-  line-height: 1.4;
-}
-
-.palette-btn.active {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 600;
 }
 
 *, *::before, *::after {
@@ -589,14 +555,6 @@ a:hover {
       <a class="site-brand" href="../index.html">每周推荐</a>
       <a href="../index.html">← 全部期次</a>
     </nav>
-    <div class="palette-bar" id="palette-bar" aria-label="临时配色切换">
-      <span>配色预览：</span>
-      <button type="button" class="palette-btn active" data-palette="mineral">1 金·紫·翠</button>
-      <button type="button" class="palette-btn" data-palette="berry">2 玫·橄·紫</button>
-      <button type="button" class="palette-btn" data-palette="craft">3 青·褐·梅</button>
-      <button type="button" class="palette-btn" data-palette="jiangnan">4 翠·金·黛</button>
-      <button type="button" class="palette-btn" data-palette="solid">5 柔色实心</button>
-    </div>
     <header class="mast">
       <p class="mast-kicker">2026-12-19 · 5 条</p>
       <h1>每周推荐｜2026-12-19</h1>
@@ -613,46 +571,5 @@ a:hover {
       <div><a href="../index.html">返回归档列表</a></div>
     </footer>
   </div>
-  <script>
-  (() => {
-    const PALETTES = {
-      mineral: {
-        light: { "--accent": "#1f6f78", "--accent-soft": "#e4f4f5", "--cat-tech": "#8a5a00", "--cat-tech-bg": "#fce5a8", "--cat-tech-bd": "#e6c26b", "--cat-contra": "#6e348c", "--cat-contra-bg": "#ead7f5", "--cat-contra-bd": "#cfa9e3", "--cat-art": "#126b4a", "--cat-art-bg": "#cdeee0", "--cat-art-bd": "#8fd4b8" },
-        dark:  { "--accent": "#5ec2cc", "--accent-soft": "#15292b", "--cat-tech": "#f5c45e", "--cat-tech-bg": "#3b2d12", "--cat-tech-bd": "#705520", "--cat-contra": "#d2a8f0", "--cat-contra-bg": "#321f40", "--cat-contra-bd": "#623d7d", "--cat-art": "#64dfa8", "--cat-art-bg": "#133628", "--cat-art-bd": "#28694f" }
-      },
-      berry: {
-        light: { "--accent": "#8f3353", "--accent-soft": "#f9e3ea", "--cat-tech": "#992f52", "--cat-tech-bg": "#f9d7e2", "--cat-tech-bd": "#e8a8be", "--cat-contra": "#536619", "--cat-contra-bg": "#e4edc4", "--cat-contra-bd": "#c0d188", "--cat-art": "#544196", "--cat-art-bg": "#e2dcf7", "--cat-art-bd": "#b9ace6" },
-        dark:  { "--accent": "#eb8fab", "--accent-soft": "#361822", "--cat-tech": "#f299b5", "--cat-tech-bg": "#3b1824", "--cat-tech-bd": "#783149", "--cat-contra": "#c4db76", "--cat-contra-bg": "#273011", "--cat-contra-bd": "#556923", "--cat-art": "#b9a8f0", "--cat-art-bg": "#241d3d", "--cat-art-bd": "#4e4082" }
-      },
-      craft: {
-        light: { "--accent": "#0e6b73", "--accent-soft": "#dcf0f2", "--cat-tech": "#0e6b73", "--cat-tech-bg": "#cbecef", "--cat-tech-bd": "#88ccd3", "--cat-contra": "#7a442c", "--cat-contra-bg": "#f2dcd1", "--cat-contra-bd": "#d9b09c", "--cat-art": "#853068", "--cat-art-bg": "#f5d6ea", "--cat-art-bd": "#de9ec8" },
-        dark:  { "--accent": "#5ecbd4", "--accent-soft": "#123236", "--cat-tech": "#64d2db", "--cat-tech-bg": "#123438", "--cat-tech-bd": "#286b73", "--cat-contra": "#e0a58b", "--cat-contra-bg": "#382218", "--cat-contra-bd": "#704531", "--cat-art": "#e898cd", "--cat-art-bg": "#38182d", "--cat-art-bd": "#73305c" }
-      },
-      jiangnan: {
-        light: { "--accent": "#1c7347", "--accent-soft": "#dff2e8", "--cat-tech": "#1c7347", "--cat-tech-bg": "#cfeede", "--cat-tech-bd": "#91d4b2", "--cat-contra": "#8f620a", "--cat-contra-bg": "#fae7b5", "--cat-contra-bd": "#e3c374", "--cat-art": "#5c4582", "--cat-art-bg": "#e4dcf2", "--cat-art-bd": "#bfb0db" },
-        dark:  { "--accent": "#66dba0", "--accent-soft": "#133323", "--cat-tech": "#6be0a5", "--cat-tech-bg": "#133624", "--cat-tech-bd": "#296e4a", "--cat-contra": "#f2c866", "--cat-contra-bg": "#382b10", "--cat-contra-bd": "#705620", "--cat-art": "#c3b0e8", "--cat-art-bg": "#271f38", "--cat-art-bd": "#514075" }
-      },
-      solid: {
-        light: { "--accent": "#1f6f78", "--accent-soft": "#e4f4f5", "--cat-tech": "#ffffff", "--cat-tech-bg": "#b07b1c", "--cat-tech-bd": "#b07b1c", "--cat-contra": "#ffffff", "--cat-contra-bg": "#7c4b94", "--cat-contra-bd": "#7c4b94", "--cat-art": "#ffffff", "--cat-art-bg": "#247a57", "--cat-art-bd": "#247a57" },
-        dark:  { "--accent": "#5ec2cc", "--accent-soft": "#15292b", "--cat-tech": "#141312", "--cat-tech-bg": "#e3b354", "--cat-tech-bd": "#e3b354", "--cat-contra": "#141312", "--cat-contra-bg": "#c799e0", "--cat-contra-bd": "#c799e0", "--cat-art": "#141312", "--cat-art-bg": "#63d1a2", "--cat-art-bd": "#63d1a2" }
-      }
-    };
-    const root = document.documentElement;
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const btns = Array.from(document.querySelectorAll(".palette-btn"));
-    let current = localStorage.getItem("wc_palette") || "mineral";
-    if (!PALETTES[current]) current = "mineral";
-    function apply(name) {
-      current = name;
-      const vars = PALETTES[name][mq.matches ? "dark" : "light"];
-      for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
-      btns.forEach(b => b.classList.toggle("active", b.dataset.palette === name));
-      try { localStorage.setItem("wc_palette", name); } catch (_) {}
-    }
-    btns.forEach(b => b.addEventListener("click", () => apply(b.dataset.palette)));
-    mq.addEventListener("change", () => apply(current));
-    apply(current);
-  })();
-  </script>
 </body>
 </html>
