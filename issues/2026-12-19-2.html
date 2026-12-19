@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>每周推荐｜2026-12-19</title>
+  <style>:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --ink: #1c1917;
+  --ink-soft: #3f3a36;
+  --muted: #78716c;
+  --rule: #e7e5e4;
+  --accent: #1f6f78;
+  --code-bg: #f5f5f4;
+  --cat-tech: #8a5a00;
+  --cat-tech-bg: #fce5a8;
+  --cat-tech-bd: #e6c26b;
+  --cat-contra: #6b21a8;
+  --cat-contra-bg: #e5c8fa;
+  --cat-contra-bd: #bc86e6;
+  --cat-art: #126b4a;
+  --cat-art-bg: #cdeee0;
+  --cat-art-bd: #8fd4b8;
+  --serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141312;
+    --surface: #1c1a18;
+    --ink: #f5f4f0;
+    --ink-soft: #d6d3d1;
+    --muted: #a8a29e;
+    --rule: #2e2b28;
+    --accent: #5ec2cc;
+    --code-bg: #262320;
+    --cat-tech: #f5c45e;
+    --cat-tech-bg: #3b2d12;
+    --cat-tech-bd: #705520;
+    --cat-contra: #dfb6ff;
+    --cat-contra-bg: #3b2050;
+    --cat-contra-bd: #7c49a3;
+    --cat-art: #64dfa8;
+    --cat-art-bg: #133628;
+    --cat-art-bd: #28694f;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.82;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: opacity 0.15s ease;
+}
+
+a:hover {
+  opacity: 0.78;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 44px 20px 72px;
+}
+
+@media (min-width: 640px) {
+  .wrap {
+    padding: 64px 28px 96px;
+  }
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+  opacity: 1;
+}
+
+.site-brand {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--ink) !important;
+  letter-spacing: 0.04em;
+}
+
+.mast {
+  margin-bottom: 44px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.mast-kicker {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.mast h1 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 5vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.mast-lead {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 16.5px;
+  line-height: 1.75;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.issue-card {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.issue-card:first-child {
+  padding-top: 6px;
+}
+
+.issue-card-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.issue-id-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: var(--muted);
+}
+
+.issue-card-title {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.issue-card-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.issue-card-title a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.issue-card-question {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.issue-card-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.issue-card-items li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.pill {
+  flex: none;
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--code-bg);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.pill-tech {
+  background: var(--cat-tech-bg);
+  color: var(--cat-tech);
+  border-color: var(--cat-tech-bd);
+}
+
+.pill-contra {
+  background: var(--cat-contra-bg);
+  color: var(--cat-contra);
+  border-color: var(--cat-contra-bd);
+}
+
+.pill-art {
+  background: var(--cat-art-bg);
+  color: var(--cat-art);
+  border-color: var(--cat-art-bd);
+}
+
+.issue-toc {
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+.issue-toc-label {
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.issue-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.issue-toc li a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.issue-toc li a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.toc-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  flex: none;
+}
+
+.toc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: none;
+  transform: translateY(-1px);
+  background: var(--accent);
+}
+
+.toc-dot-tech { background: var(--cat-tech-bd); box-shadow: inset 0 0 0 1px var(--cat-tech); }
+.toc-dot-contra { background: var(--cat-contra-bd); box-shadow: inset 0 0 0 1px var(--cat-contra); }
+.toc-dot-art { background: var(--cat-art-bd); box-shadow: inset 0 0 0 1px var(--cat-art); }
+
+.entry {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 20px;
+}
+
+.entry:last-of-type {
+  border-bottom: none;
+}
+
+.entry-header {
+  margin-bottom: 18px;
+}
+
+.entry-header .pill {
+  margin-bottom: 10px;
+}
+
+.entry h2 {
+  font-family: var(--serif);
+  font-size: clamp(22px, 4vw, 27px);
+  line-height: 1.32;
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.entry h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.entry h2 a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.ext-arrow {
+  font-family: var(--sans);
+  font-size: 0.68em;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 5px;
+  vertical-align: 0.12em;
+}
+
+.entry h2 a:hover .ext-arrow {
+  color: var(--accent);
+}
+
+.entry p.entry-context {
+  margin: 0 0 18px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--rule);
+  background: var(--code-bg);
+  border-radius: 0 6px 6px 0;
+  font-size: 13.8px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.entry-tech .entry-context { border-left-color: var(--cat-tech-bd); }
+.entry-contra .entry-context { border-left-color: var(--cat-contra-bd); }
+.entry-art .entry-context { border-left-color: var(--cat-art-bd); }
+
+.entry-start {
+  margin: 18px 0 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.field-tag {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+  margin-right: 6px;
+}
+
+.entry-start .field-tag {
+  margin-right: 0;
+  color: var(--accent);
+}
+
+.entry-orig-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.entry-meta {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.entry-figure {
+  margin: 22px 0 24px;
+  padding: 0;
+}
+
+.entry-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.entry-figure figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.subhead {
+  margin: 22px 0 8px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.entry p {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+}
+
+.entry code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: var(--ink);
+}
+
+.cite {
+  font-size: 0.72em;
+  margin-left: 1px;
+}
+
+.cite a {
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sources {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.sources-label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.sources ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.sources li {
+  word-break: break-word;
+}
+
+.cite-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.issue-footer {
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.issue-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.issue-pager a {
+  text-decoration: none;
+  color: var(--ink-soft);
+}
+
+.issue-pager a:hover {
+  color: var(--accent);
+}
+
+.site-foot {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-nav">
+      <a class="site-brand" href="../index.html">每周推荐</a>
+      <a href="../index.html">← 全部期次</a>
+    </nav>
+    <header class="mast">
+      <p class="mast-kicker">2026-12-19 · 2026-12-19-2 · 5 条</p>
+      <h1>每周推荐｜2026-12-19</h1>
+      
+    </header>
+    <nav class="issue-toc" aria-label="本期目录"><div class="issue-toc-label">本期目录</div><ol><li><a href="#item-1"><span class="toc-num">01</span><span class="toc-dot toc-dot-tech" aria-hidden="true"></span><span>放弃以向量索引为主键</span></a></li><li><a href="#item-2"><span class="toc-num">02</span><span class="toc-dot toc-dot-tech" aria-hidden="true"></span><span>神经检索里的否定盲区</span></a></li><li><a href="#item-3"><span class="toc-num">03</span><span class="toc-dot toc-dot-contra" aria-hidden="true"></span><span>罚款即定价</span></a></li><li><a href="#item-4"><span class="toc-num">04</span><span class="toc-dot toc-dot-art" aria-hidden="true"></span><span>上帝是道家吗？</span></a></li><li><a href="#item-5"><span class="toc-num">05</span><span class="toc-dot toc-dot-art" aria-hidden="true"></span><span>金偶像谜案</span></a></li></ol></nav>
+    <main>
+      <article class="entry entry-tech" id="item-1"><div class="entry-header"><span class="pill pill-tech">信息 · 文章</span><h2><a href="https://turbopuffer.com/blog/rip-vector-database" target="_blank" rel="noopener noreferrer">放弃以向量索引为主键<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">RIP, vector database</p><p class="entry-meta">Dan Harrison（turbopuffer）｜2026</p></div><p class="entry-context"><span class="field-tag">关联</span>与你日常从事的向量数据库、对象存储检索和混合查询工作直接相关。</p><p>turbopuffer 早期以对象存储上的分层聚类索引 SPFresh 为核心，将文档 ID、向量与属性全部按向量聚类地址（<code>ClusterId</code> + <code>LocalId</code>）存储。截至 2026 年 9 月该文发布时，这套向量主键架构在纯 ANN 检索上已做到单索引千亿级向量、千级 QPS 下 200ms p99 读取，但在扩展到属性过滤、BM25 全文检索和聚合查询时撞上三堵墙。</p><p>多向量表示被迫为每个向量重复存一遍属性导致存储放大；SPFresh 为维持召回率而触发的簇重平衡会级联搬移整篇文档及所有倒排索引导致写入放大；ANN 最优簇大小在 100–200 文档，而向量化扫描偏好数千行一块（全文检索 v2 将倒排块脱离簇边界改为约 256 文档固定块后，索引缩小 10 倍、查询提速最高 20 倍）。turbopuffer v3 因此将 ANN 降级为二级索引（2026 年 9 月刚通过全部 CI，尚未全量切入生产）。</p><div class="entry-start"><span class="field-tag">入口</span><div>直接读后半段「The problem with a vector primary index」三小节，约 6 分钟可看完三笔架构账。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://turbopuffer.com/blog/rip-vector-database" target="_blank" rel="noopener noreferrer">turbopuffer Blog ↗</a></li></ul></aside></article><article class="entry entry-tech" id="item-2"><div class="entry-header"><span class="pill pill-tech">论文</span><h2><a href="https://arxiv.org/abs/2305.07614" target="_blank" rel="noopener noreferrer">神经检索里的否定盲区<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">NevIR: Negation in Neural Information Retrieval</p><p class="entry-meta">Orion Weller, Dawn Lawrie, Benjamin Van Durme｜2023</p></div><p class="entry-context"><span class="field-tag">关联</span>与语义搜索和 RAG 的第一阶段召回与重排模型选型直接相关。</p><p>论文构造了 2,556 对仅因关键否定词而语义相反的对比文档，并为每对文档标注仅匹配其中一篇、且不得复用单篇独有词的查询。评测采用配对准确率：模型必须在两条查询上同时排对两篇文档的先后顺序（随机猜测为 25%，抽样人工评测为 100%）。</p><p>在 2023–2024 年评测的主流神经检索模型上，所有双塔模型（DPR、coCondenser、all-mpnet-base-v2、RocketQA 等）无一超过 12%，SPLADEv2++ 约 8%–9%，ColBERTv1/v2 为 19.7%/13.0%——作者可视化发现 ColBERT 的 MaxSim 算子几乎忽略否定词。仅交叉编码器能超过随机线（MonoT5-base 34.9%、MonoT5-3B 50.6%），且在 NevIR 上继续微调虽能提分，但仍远低于人类表现，并会轻微拉低 MS MARCO 的 MRR@10。</p><div class="entry-start"><span class="field-tag">入口</span><div>先看 Table 2（各检索架构配对准确率对比），再看 Section 5.3（ColBERT MaxSim 分析）与 Section 6（微调代价）。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://arxiv.org/abs/2305.07614" target="_blank" rel="noopener noreferrer">arXiv (EACL 2024) ↗</a></li><li><a href="https://aclanthology.org/2024.eacl-long.139/" target="_blank" rel="noopener noreferrer">ACL Anthology ↗</a></li></ul></aside></article><article class="entry entry-contra" id="item-3"><div class="entry-header"><span class="pill pill-contra">边界 · 旧文</span><h2><a href="https://rady.ucsd.edu/_files/faculty-research/uri-gneezy/fine.pdf" target="_blank" rel="noopener noreferrer">罚款即定价<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">A Fine is a Price</p><p class="entry-meta">Uri Gneezy, Aldo Rustichini｜2000</p></div><p class="entry-context"><span class="field-tag">关联</span>呼应你近期关于「文明的信任账本：道德老本与现代规则成本」的讨论，以及读《反脆弱》时对规则干预反噬的关注。</p><p>1998 年上半年，两位作者在以色列海法的 10 所私立托儿所做了为期 20 周的田野实验。前 4 周仅记录每天 16:00 闭园后迟到接孩子的家长人次；第 5 周起在其中 6 所实验园贴出告示，迟到 10 分钟以上按每名儿童罚款 10 新谢克尔（当时月托费 1,400、保姆时薪 15–20），另 4 所作为对照组不罚款；第 17 周取消罚款。</p><p>结果与威慑假设相反：引入罚款后 3–4 周内，实验园的周迟到人次升至初始水平近两倍（从周均约 8 次升至约 19–20 次），对照组维持平稳；第 17 周取消罚款后，迟到率并未回落。作者用「不完全契约」解释：原先家长依赖对加班老师的内疚感自我约束，小额罚款向家长传递了环境信息，将迟到重新定义为可付费购买的延时服务。作者同时标明边界：若罚款额极高大概率仍能奏效，失效的是「引入惩罚而其他条件不变」的前提。</p><div class="entry-start"><span class="field-tag">入口</span><div>全文 17 页，先读 Section I 引言与 Figure 1 / Table 2 的 20 周迟到曲线（约 10 分钟可读完核心实证）。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://rady.ucsd.edu/_files/faculty-research/uri-gneezy/fine.pdf" target="_blank" rel="noopener noreferrer">Journal of Legal Studies (UCSD PDF) ↗</a></li><li><a href="https://www.journals.uchicago.edu/doi/10.1086/468061" target="_blank" rel="noopener noreferrer">The Journal of Legal Studies ↗</a></li></ul></aside></article><article class="entry entry-art" id="item-4"><div class="entry-header"><span class="pill pill-art">跨领域作品</span><h2><a href="https://polytropy.com/wp-content/uploads/2020/02/smullyan-is-god-a-taoist.pdf" target="_blank" rel="noopener noreferrer">上帝是道家吗？<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">Is God a Taoist?</p><p class="entry-meta">Raymond M. Smullyan｜1977</p></div><p>对话开场，一名凡人恳求上帝收回强加给自己的自由意志，因为自由意志带来道德责任与犯罪的可能。上帝顺着他的要求步步退让：先免除道德责任，再赐予永不受罚的特许，最后递出一颗「服下后便不再厌恶犯罪、从此无忧无虑作恶」的药丸——凡人全部拒绝，理由是「我此刻对作恶的厌恶足以阻止我吃下这颗药」，恰恰用自由意志拒绝了放弃自由意志。</p><p>当上帝进一步提出按纯决定论法则令他在失去自由意志后自然服药，凡人发现自己落入双重困境：保留自由意志会在未来犯罪，此刻选择放弃自由意志则把未来恶行折叠成当下的罪。对话随后从「上帝是否有权宣称自己会犯错」的自指悖论，转向主客体拆分（「你能看见苹果，但看不见『看见苹果』这件事」），最终落到僧璨、老子与惠特曼的引文。</p><div class="entry-start"><span class="field-tag">入口</span><div>打开 PDF 从第一页祈祷读起，前半段「免罪药丸」与「放弃自由意志的双重困境」约 10–15 分钟可读完。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://polytropy.com/wp-content/uploads/2020/02/smullyan-is-god-a-taoist.pdf" target="_blank" rel="noopener noreferrer">Complete Typeset PDF (from The Tao Is Silent, 1977) ↗</a></li></ul></aside></article><article class="entry entry-art" id="item-5"><div class="entry-header"><span class="pill pill-art">跨领域作品</span><h2><a href="https://store.steampowered.com/app/1677770/The_Case_of_the_Golden_Idol/" target="_blank" rel="noopener noreferrer">金偶像谜案<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">The Case of the Golden Idol</p><p class="entry-meta">Color Gray Games｜2022</p></div><figure class="entry-figure"><a href="../assets/2026-12-19-2/golden-idol-scene.jpg" target="_blank" rel="noopener noreferrer"><img src="../assets/2026-12-19-2/golden-idol-scene.jpg" alt="《The Case of the Golden Idol》第一章悬崖坠亡案的定格现场画面（Steam 官方截图）" loading="lazy"></a><figcaption>《The Case of the Golden Idol》第一章悬崖坠亡案的定格现场画面（Steam 官方截图） · <a href="https://store.steampowered.com/app/1677770/The_Case_of_the_Golden_Idol/" target="_blank" rel="noopener noreferrer">图片来源</a></figcaption></figure><p>十二桩跨越 18 世纪五十年间的命案，全部定格在死亡发生的单一瞬间。画面没有实时操作，也没有对话选项树，玩家只在「探索」与「思考」两个面板间切换：在像素画场景里逐一翻查人物口袋、信件、手势、毒药瓶与站位，将高亮名词和动词收入词库；再把词卡拖入空白陈述句，拼出死者的身份、凶手、凶器与作案动机。</p><p>每起案件独立成闭环，同时在家族谱系、秘密结社与那尊「金偶像」的流转中首尾咬合。词卡数量有限且面板只校验整段逻辑是否全部成立，单个细节的误判会在后续交叉核对中暴露。</p><div class="entry-start"><span class="field-tag">入口</span><div>Steam 页面提供免费 Demo，打开第一案悬崖坠亡的定格现场，约 10–15 分钟可完整跑通「采集词卡→填空还原」的推理闭环。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://store.steampowered.com/app/1677770/The_Case_of_the_Golden_Idol/" target="_blank" rel="noopener noreferrer">Steam Store ↗</a></li><li><a href="https://www.thegoldenidol.com/" target="_blank" rel="noopener noreferrer">Official Website ↗</a></li></ul></aside></article>
+    </main>
+    <footer class="issue-footer">
+      <div class="issue-pager">
+        <span></span><a href="2026-12-19.html">较早一期：2026-12-19 →</a>
+      </div>
+      <div><a href="../index.html">返回归档列表</a></div>
+    </footer>
+  </div>
+</body>
+</html>
