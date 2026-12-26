@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CGM 实证控糖与复合饮食专题｜2026-12-26</title>
+  <style>:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --ink: #1c1917;
+  --ink-soft: #3f3a36;
+  --muted: #78716c;
+  --rule: #e7e5e4;
+  --accent: #1f6f78;
+  --code-bg: #f5f5f4;
+  --cat-tech: #8a5a00;
+  --cat-tech-bg: #fce5a8;
+  --cat-tech-bd: #e6c26b;
+  --cat-contra: #6b21a8;
+  --cat-contra-bg: #e5c8fa;
+  --cat-contra-bd: #bc86e6;
+  --cat-art: #126b4a;
+  --cat-art-bg: #cdeee0;
+  --cat-art-bd: #8fd4b8;
+  --serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141312;
+    --surface: #1c1a18;
+    --ink: #f5f4f0;
+    --ink-soft: #d6d3d1;
+    --muted: #a8a29e;
+    --rule: #2e2b28;
+    --accent: #5ec2cc;
+    --code-bg: #262320;
+    --cat-tech: #f5c45e;
+    --cat-tech-bg: #3b2d12;
+    --cat-tech-bd: #705520;
+    --cat-contra: #dfb6ff;
+    --cat-contra-bg: #3b2050;
+    --cat-contra-bd: #7c49a3;
+    --cat-art: #64dfa8;
+    --cat-art-bg: #133628;
+    --cat-art-bd: #28694f;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.82;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: opacity 0.15s ease;
+}
+
+a:hover {
+  opacity: 0.78;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 44px 20px 72px;
+}
+
+@media (min-width: 640px) {
+  .wrap {
+    padding: 64px 28px 96px;
+  }
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+  opacity: 1;
+}
+
+.site-brand {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--ink) !important;
+  letter-spacing: 0.04em;
+}
+
+.mast {
+  margin-bottom: 44px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.mast-kicker {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.mast h1 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 5vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.mast-lead {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 16.5px;
+  line-height: 1.75;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.issue-card {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.issue-card:first-child {
+  padding-top: 6px;
+}
+
+.issue-card-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.issue-id-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: var(--muted);
+}
+
+.issue-card-title {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.issue-card-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.issue-card-title a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.issue-card-question {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.issue-card-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.issue-card-items li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.pill {
+  flex: none;
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--code-bg);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.pill-tech {
+  background: var(--cat-tech-bg);
+  color: var(--cat-tech);
+  border-color: var(--cat-tech-bd);
+}
+
+.pill-contra {
+  background: var(--cat-contra-bg);
+  color: var(--cat-contra);
+  border-color: var(--cat-contra-bd);
+}
+
+.pill-art {
+  background: var(--cat-art-bg);
+  color: var(--cat-art);
+  border-color: var(--cat-art-bd);
+}
+
+.issue-toc {
+  margin: -16px 0 12px;
+  padding: 14px 0 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.issue-toc-label {
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.issue-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.issue-toc li a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.issue-toc li a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.toc-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  flex: none;
+}
+
+.toc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: none;
+  transform: translateY(-1px);
+  background: var(--accent);
+}
+
+.toc-dot-tech { background: var(--cat-tech-bd); box-shadow: inset 0 0 0 1px var(--cat-tech); }
+.toc-dot-contra { background: var(--cat-contra-bd); box-shadow: inset 0 0 0 1px var(--cat-contra); }
+.toc-dot-art { background: var(--cat-art-bd); box-shadow: inset 0 0 0 1px var(--cat-art); }
+
+.entry {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 20px;
+}
+
+.entry:last-of-type {
+  border-bottom: none;
+}
+
+.entry-header {
+  margin-bottom: 18px;
+}
+
+.entry-header .pill {
+  margin-bottom: 10px;
+}
+
+.entry h2 {
+  font-family: var(--serif);
+  font-size: clamp(22px, 4vw, 27px);
+  line-height: 1.32;
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.entry h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.entry h2 a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.ext-arrow {
+  font-family: var(--sans);
+  font-size: 0.68em;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 5px;
+  vertical-align: 0.12em;
+}
+
+.entry h2 a:hover .ext-arrow {
+  color: var(--accent);
+}
+
+.entry p.entry-context {
+  margin: 0 0 18px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--rule);
+  background: var(--code-bg);
+  border-radius: 0 6px 6px 0;
+  font-size: 13.8px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.entry-tech .entry-context { border-left-color: var(--cat-tech-bd); }
+.entry-contra .entry-context { border-left-color: var(--cat-contra-bd); }
+.entry-art .entry-context { border-left-color: var(--cat-art-bd); }
+
+.entry-start {
+  margin: 20px 0 16px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.entry-start-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.field-tag {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+  margin-right: 6px;
+}
+
+.entry-start .field-tag {
+  margin-right: 0;
+  color: var(--accent);
+}
+
+.entry-orig-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.entry-meta {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.entry-figure {
+  margin: 22px 0 24px;
+  padding: 0;
+}
+
+.entry-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.entry-figure figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.subhead {
+  margin: 22px 0 8px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.entry p {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+}
+
+.entry code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: var(--ink);
+}
+
+.cite {
+  font-size: 0.72em;
+  margin-left: 1px;
+}
+
+.cite a {
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sources {
+  margin-top: 16px;
+  padding-top: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.sources-label {
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.sources ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.sources li {
+  word-break: break-word;
+}
+
+.cite-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.issue-footer {
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.issue-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.issue-pager a {
+  text-decoration: none;
+  color: var(--ink-soft);
+}
+
+.issue-pager a:hover {
+  color: var(--accent);
+}
+
+.site-foot {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.format-tag {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.toc-tag {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.filter-disclosure {
+  margin: -24px 0 24px;
+}
+
+.filter-disclosure summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  padding: 2px 0;
+}
+
+.filter-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.filter-disclosure summary::after {
+  content: "▾";
+  font-size: 11px;
+  transition: transform 0.15s ease;
+}
+
+.filter-disclosure[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.filter-disclosure summary:hover {
+  color: var(--ink);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-btn {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.filter-btn:hover {
+  border-color: var(--ink-soft);
+}
+
+.filter-btn.is-active {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+.filter-search {
+  flex: 1 1 170px;
+  min-width: 150px;
+  max-width: 240px;
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+.filter-search:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.filter-empty {
+  display: none;
+  margin: 24px 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-nav">
+      <a class="site-brand" href="../index.html">每周推荐</a>
+      <a href="../index.html">← 全部期次</a>
+    </nav>
+    <header class="mast">
+      <p class="mast-kicker">2026-12-26 · 2026-12-26-cgm · 5 条</p>
+      <h1>CGM 实证控糖与复合饮食专题｜2026-12-26</h1>
+      <p class="mast-lead">围绕佩戴动态血糖仪（CGM）的实测困惑，梳理 2025–2026 年顶刊实证：拆解通用复合饮食与进食顺序为何经常失效，并整理定量蛋白预加载、豆类替碳、高频打断久坐与早窗口进食四套可做 CGM A/B 验证的降均糖方案。</p>
+    </header>
+    <nav class="issue-toc" aria-label="本期目录"><div class="issue-toc-label">本期目录</div><ol><li><a href="#item-1"><span class="toc-num">01</span><span class="toc-dot toc-dot-tech" aria-hidden="true"></span><span>复合饮食为何有人失效：代谢亚型与碳水飙峰分型</span><span class="toc-tag">Nature Medicine 2025</span></a></li><li><a href="#item-2"><span class="toc-num">02</span><span class="toc-dot toc-dot-contra" aria-hidden="true"></span><span>无糖尿病人群 CGM 参考值：单次 8 点几并不等于异常</span><span class="toc-tag">JCEM 2025 千人队列</span></a></li><li><a href="#item-3"><span class="toc-num">03</span><span class="toc-dot toc-dot-tech" aria-hidden="true"></span><span>餐前定量蛋白预加载与「第二餐效应」</span><span class="toc-tag">3 项 2025–2026 RCT</span></a></li><li><a href="#item-4"><span class="toc-num">04</span><span class="toc-dot toc-dot-tech" aria-hidden="true"></span><span>直接换掉精制碳水底物：华裔人群豆类饮食降糖 RCT</span><span class="toc-tag">Nature Comm 2025</span></a></li><li><a href="#item-5"><span class="toc-num">05</span><span class="toc-dot toc-dot-tech" aria-hidden="true"></span><span>高频打断久坐与早窗口进食：拉低 24h 均糖的生活杠杆（附 5 天实测表）</span><span class="toc-tag">运动 + 节律 + 实操</span></a></li></ol></nav>
+    <main>
+      <article class="entry entry-tech" id="item-1"><div class="entry-header"><span class="pill pill-tech">论文</span><h2><a href="https://www.nature.com/articles/s41591-025-03719-2" target="_blank" rel="noopener noreferrer">复合饮食为何有人失效：代谢亚型与碳水飙峰分型<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">Individual variations in glycemic responses to carbohydrates and underlying metabolic physiology</p><p class="entry-meta">Yue Wu, Ben Ehlert, Ahmed A. Metwally, Tracey McLaughlin, Michael P. Snyder｜2025-06</p></div><p class="entry-context"><span class="field-tag">关联</span>对应你们戴 CGM 实测时发现“先吃菜、配肉油”有时根本压不住血糖峰的困惑。</p><p>斯坦福 Snyder 团队让 55 人佩戴 CGM 反复测试 7 种等量碳水（50g），并在吃白米饭前 10 分钟分别预加载 10g 豌豆纤维、10g 鸡蛋白或 15g 奶油脂肪作为缓解剂（mitigators）。结果发现：在胰岛素敏感（IS）人群中，纤维和蛋白能显著压低峰值、脂肪能推迟峰值；但在存在胰岛素抵抗（IR）或 β 细胞功能下降的人群中，这三种缓解剂效果微乎其微——因为缺乏健全的早相胰岛素协同，单纯减慢吸收速度压不住峰。</p><p>同时，升糖雷区高度分化：亚裔最常见“米饭飙升型”；土豆和意面飙得最猛的人高度对应胰岛素抵抗（IR 组峰值比 IS 组高 152%–179%）；葡萄飙得猛的反而是胰岛素敏感型；全队列中没有任何人的最高峰出现在黑豆和混合莓果上。另据 2025–2026 年两项进食顺序 Meta 分析（Clin Nutr 2026、Acta Diabetologica 2025），“先菜后饭”虽能拉低 30–60 分钟尖峰，但对长期平均血糖（HbA1c）改善极其微弱。</p><div class="entry-start"><div class="entry-start-head"><span class="field-tag">入口</span><span class="format-tag">Nature Medicine 2025</span></div><div>先看 Abstract 与 Fig. 2–3（7 种碳水分型及 IR vs IS 组在三种缓解剂下的 CGM 曲线对比）。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://www.nature.com/articles/s41591-025-03719-2" target="_blank" rel="noopener noreferrer">Nature Medicine 2025 原文（Wu et al.） ↗</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/42748597" target="_blank" rel="noopener noreferrer">Clin Nutr 2026 餐前吃菜 Meta 分析 ↗</a></li><li><a href="https://link.springer.com/article/10.1007/s00592-025-02586-0" target="_blank" rel="noopener noreferrer">Acta Diabetologica 2025 进食顺序 Meta 分析 ↗</a></li></ul></aside></article><article class="entry entry-contra" id="item-2"><div class="entry-header"><span class="pill pill-contra">边界 · 旧文</span><h2><a href="https://academic.oup.com/jcem/article/110/4/1128/7754867" target="_blank" rel="noopener noreferrer">无糖尿病人群 CGM 参考值：单次 8 点几并不等于异常<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">Defining Continuous Glucose Monitor Time in Range in a Large, Community-Based Cohort Without Diabetes</p><p class="entry-meta">JCEM Community CGM Cohort Authors｜2025-04</p></div><p class="entry-context"><span class="field-tag">关联</span>针对吃龙眼、橘子后 CGM 冲到 8 点几引发的焦虑，校准非糖尿病人群的真实生理基线。</p><p>社交媒体的控糖科普常把 7.8 mmol/L（140 mg/dL）当成不可触碰的红线，但临床标准里的 7.8 指的是餐后 2 小时血糖而非全天瞬时最高峰。这项纳入超过 1000 名无糖尿病、无糖尿病前期社区成年人的 CGM 队列研究测出：正常血糖人群平均每天有约 3 小时（12.1%）处于 7.8 mmol/L 以上，甚至平均每天有超过 15 分钟处于 10.0 mmol/L（180 mg/dL）以上。</p><p>因此，戴 CGM 时不必因为偶尔一顿饭后短时冲到 8.x 而过度恐慌。真正与长期代谢风险挂钩、值得持续优化的指标是：24 小时平均血糖、夜间睡眠时的静息基线，以及餐后 2 小时能否干净回落至 7.8 以下（备孕/孕期可更严格关注 2h &lt; 6.7）。</p><div class="entry-start"><div class="entry-start-head"><span class="field-tag">入口</span><span class="format-tag">JCEM 2025 千人队列</span></div><div>直接看 Abstract 与 Results 中的 70–140 mg/dL（3.9–7.8 mmol/L）及 &gt;180 mg/dL 时间占比分布。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://academic.oup.com/jcem/article/110/4/1128/7754867" target="_blank" rel="noopener noreferrer">JCEM 2025 原文（Vol. 110, Issue 4） ↗</a></li></ul></aside></article><article class="entry entry-tech" id="item-3"><div class="entry-header"><span class="pill pill-tech">论文</span><h2><a href="https://link.springer.com/10.1007/s00125-025-06587-0" target="_blank" rel="noopener noreferrer">餐前定量蛋白预加载与「第二餐效应」<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">Once-daily supplementation with pre-meal whey protein lowers breakfast postprandial glucose levels in women with GDM throughout the third trimester: a randomised, controlled, clinical trial</p><p class="entry-meta">Diabetologia 2025/2026 RCT &amp; Eur J Nutr 2026 &amp; NUS CGM Group｜2025-11</p></div><p class="entry-context"><span class="field-tag">关联</span>解释为何普通先吃两口肉菜效果弱，并给出可直接在番茄鱼等外食前使用的定量蛋白方案。</p><p>普通饮食里先吃几口肉菜，蛋白剂量与消化速度不足，来不及在碳水到达小肠前拉起 GLP-1 和早相胰岛素。2025–2026 年多项 RCT 验证了“餐前 15–30 分钟定量液态蛋白预加载（Preload）”的大效应量：Diabetologia 临床试验（孕期糖耐量异常女性，对备孕阶段亦有直接参考价值）显示，早餐前喝 20g 乳清蛋白可将 1 小时餐后血糖降低 15%–20%；Eur J Nutr 2026 双盲交叉 CGM 试验（健康成人）显示，餐前 30 分钟或随餐喝豌豆蛋白饮，可将餐后血糖波动从 1.89 mmol/L 压至 0.46–1.125 mmol/L。</p><p>新加坡国立大学 2026 年自由生活 CGM 研究进一步证实了“第二餐效应（Second-Meal Effect）”：上一餐的蛋白质供能比越高，下一餐的餐后血糖曲线下面积（iAUC）越低（约降 13.9%）。换言之，早餐吃够蛋白质，能直接把午餐的血糖曲线压稳。</p><div class="entry-start"><div class="entry-start-head"><span class="field-tag">入口</span><span class="format-tag">3 项 2025–2026 RCT</span></div><div>实操可直接测试：在易飙糖的正餐（如外食番茄鱼、面食）前 15–20 分钟喝 20g 无糖乳清蛋白或豌豆蛋白饮，对比 CGM 峰值与 2h 面积。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://link.springer.com/10.1007/s00125-025-06587-0" target="_blank" rel="noopener noreferrer">Diabetologia 2025/2026 乳清蛋白预加载 RCT ↗</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13260030" target="_blank" rel="noopener noreferrer">Eur J Nutr 2026 豌豆蛋白 CGM 双盲 RCT ↗</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13765821" target="_blank" rel="noopener noreferrer">NUS 2026 自由生活 CGM 第二餐效应研究 ↗</a></li></ul></aside></article><article class="entry entry-tech" id="item-4"><div class="entry-header"><span class="pill pill-tech">论文</span><h2><a href="https://doaj.org/article/6f3c33c2f50640be8bc27dfe15b72d57" target="_blank" rel="noopener noreferrer">直接换掉精制碳水底物：华裔人群豆类饮食降糖 RCT<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">A legume-enriched diet improves metabolic health in prediabetes mediated through gut microbiome: a randomized controlled trial</p><p class="entry-meta">Xiaorong Wu, Alvin Surya Tjahyo et al. (NUS)｜2025-01</p></div><p class="entry-context"><span class="field-tag">关联</span>当实测发现给白米饭配菜“打补丁”失效时，用同种族（华裔）RCT 证据指明最高效的碳水替换方向。</p><p>如果 CGM 实测表明你对“米饭+缓解剂”响应很弱，最省力的解法不是继续在白米饭上加料，而是直接更换碳水底物。新加坡国立大学团队对 127 名华裔糖尿病前期成人开展随机对照试验，在两组执行同等热量限制的前提下，干预组采用富含豆类的复合饮食（鹰嘴豆、扁豆、红腰豆、黑豆等）。</p><p>结果显示，豆类饮食组不仅血脂降幅更大，糖化血红蛋白（HbA1c）也在单纯控热量的基础上取得了额外显著下降，机制部分由肠道产短链脂肪酸菌群与胆汁酸/氨基酸代谢物介导。结合 Nature Medicine 2025 中黑豆全员不飙峰的结果，日常将白米饭替换为 1/3–1/2 杂豆（或直接用杂豆作主食）是极稳的底层策略。</p><div class="entry-start"><div class="entry-start-head"><span class="field-tag">入口</span><span class="format-tag">Nature Comm 2025</span></div><div>读 Abstract 中干预组 vs 对照组的 HbA1c 与 LDL 差异，以及日常主食替换比例。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://doaj.org/article/6f3c33c2f50640be8bc27dfe15b72d57" target="_blank" rel="noopener noreferrer">Nature Communications 2025 原文摘要页（DOAJ） ↗</a></li></ul></aside></article><article class="entry entry-tech" id="item-5"><div class="entry-header"><span class="pill pill-tech">信息 · 文章</span><h2><a href="https://onlinelibrary.wiley.com/doi/10.1111/obr.70152" target="_blank" rel="noopener noreferrer">高频打断久坐与早窗口进食：拉低 24h 均糖的生活杠杆（附 5 天实测表）<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">The Acute Effects of Interrupting Prolonged Sitting With Regular Activity Breaks on Postprandial Glucose and Insulin in Adults &amp; Early TRE CGM RCT</p><p class="entry-meta">Obesity Reviews 2026 / Frontiers in Nutrition 2025 / Dote-Montero et al. (Nature Medicine 2025)｜2026</p></div><p class="entry-context"><span class="field-tag">关联</span>针对久坐办公人群与压低全天平均血糖的需求，给出比“饭后走 30 分钟”和“早吃 2 小时”更精准的执行参数。</p><p>运动端：Frontiers in Nutrition 2025 Meta 分析收录的 CGM 交叉试验直接对比了同等总时长（30 分钟）的运动——每 45 分钟做 3 分钟深蹲或走 3 分钟（共 10 次），降餐后血糖 iAUC 的效果显著优于“饭后 1 小时连续走 30 分钟”。Obesity Reviews 2026（39 项研究 Meta 分析）进一步锁定最优频率：每 15–20 分钟打断久坐走动 2–3 分钟，降血糖效应量最大（SMD −0.51），而单纯站立几乎无效。</p><p>进食节律端：Diabetes Obes Metab 2025 等热量交叉 CGM 试验表明，总热量和结构不变时仅把晚饭提前 2 小时，24h 均糖无显著变化；真正有效的是 Nature Medicine 2025（197 人 12 周 RCT + 14 天 CGM）验证的早窗口集中进食（Early TRE，白天前 8 小时吃完），可显著压低空腹血糖与夜间平均血糖（低约 0.4–0.7 mmol/L）。</p><p>夫妻 5 天 CGM 实测方案：① 第 1–3 天早餐空腹分别单测白米饭/白面、杂豆饭、土豆或水果（大致等碳水），摸清两人各自雷区；② 第 4–5 天选飙得最狠的主食，提前 20 分钟喝 20g 无糖乳清或豌豆蛋白再吃同一份饭——若峰值腰斩，说明预加载极划算；若压不住，直接切到“豆类替碳 + 餐后每 20–30 分钟动 2–3 分钟 + 晚餐轻碳水压夜间基线”。</p><div class="entry-start"><div class="entry-start-head"><span class="field-tag">入口</span><span class="format-tag">运动 + 节律 + 实操</span></div><div>优先落地第 1 项（每 20–45 分钟 2–3 分钟深蹲/走动）与 5 天 CGM 分型实验。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://onlinelibrary.wiley.com/doi/10.1111/obr.70152" target="_blank" rel="noopener noreferrer">Obesity Reviews 2026 打断久坐 Meta 分析 ↗</a></li><li><a href="https://europepmc.org/article/MED/41356824" target="_blank" rel="noopener noreferrer">Frontiers in Nutrition 2025 Exercise Snacks Meta 分析 ↗</a></li><li><a href="https://www.nature.com/articles/s41591-024-03375-y" target="_blank" rel="noopener noreferrer">Nature Medicine 2025 Early TRE 12 周 RCT ↗</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12035757" target="_blank" rel="noopener noreferrer">PMC12035757：Early TRE 夜间 CGM 降糖数据解读 ↗</a></li><li><a href="https://efsa.onlinelibrary.wiley.com/doi/full/10.1111/dom.16399" target="_blank" rel="noopener noreferrer">Diabetes Obes Metab 2025 等热量早/晚晚餐交叉试验 ↗</a></li></ul></aside></article>
+    </main>
+    <footer class="issue-footer">
+      <div class="issue-pager">
+        <span></span><a href="2026-12-26.html">较早一期：2026-12-26 →</a>
+      </div>
+      <div><a href="../index.html">返回归档列表</a></div>
+    </footer>
+  </div>
+</body>
+</html>
