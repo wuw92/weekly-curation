@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>每周推荐｜2026-12-26</title>
+  <style>:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --ink: #1c1917;
+  --ink-soft: #3f3a36;
+  --muted: #78716c;
+  --rule: #e7e5e4;
+  --accent: #1f6f78;
+  --code-bg: #f5f5f4;
+  --cat-tech: #8a5a00;
+  --cat-tech-bg: #fce5a8;
+  --cat-tech-bd: #e6c26b;
+  --cat-contra: #6b21a8;
+  --cat-contra-bg: #e5c8fa;
+  --cat-contra-bd: #bc86e6;
+  --cat-art: #126b4a;
+  --cat-art-bg: #cdeee0;
+  --cat-art-bd: #8fd4b8;
+  --serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141312;
+    --surface: #1c1a18;
+    --ink: #f5f4f0;
+    --ink-soft: #d6d3d1;
+    --muted: #a8a29e;
+    --rule: #2e2b28;
+    --accent: #5ec2cc;
+    --code-bg: #262320;
+    --cat-tech: #f5c45e;
+    --cat-tech-bg: #3b2d12;
+    --cat-tech-bd: #705520;
+    --cat-contra: #dfb6ff;
+    --cat-contra-bg: #3b2050;
+    --cat-contra-bd: #7c49a3;
+    --cat-art: #64dfa8;
+    --cat-art-bg: #133628;
+    --cat-art-bd: #28694f;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.82;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: opacity 0.15s ease;
+}
+
+a:hover {
+  opacity: 0.78;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 44px 20px 72px;
+}
+
+@media (min-width: 640px) {
+  .wrap {
+    padding: 64px 28px 96px;
+  }
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+  opacity: 1;
+}
+
+.site-brand {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--ink) !important;
+  letter-spacing: 0.04em;
+}
+
+.mast {
+  margin-bottom: 44px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.mast-kicker {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.mast h1 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 5vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.mast-lead {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 16.5px;
+  line-height: 1.75;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.issue-card {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.issue-card:first-child {
+  padding-top: 6px;
+}
+
+.issue-card-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.issue-id-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: var(--muted);
+}
+
+.issue-card-title {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.issue-card-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.issue-card-title a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.issue-card-question {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.issue-card-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.issue-card-items li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.pill {
+  flex: none;
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--code-bg);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.pill-tech {
+  background: var(--cat-tech-bg);
+  color: var(--cat-tech);
+  border-color: var(--cat-tech-bd);
+}
+
+.pill-contra {
+  background: var(--cat-contra-bg);
+  color: var(--cat-contra);
+  border-color: var(--cat-contra-bd);
+}
+
+.pill-art {
+  background: var(--cat-art-bg);
+  color: var(--cat-art);
+  border-color: var(--cat-art-bd);
+}
+
+.issue-toc {
+  margin: -16px 0 12px;
+  padding: 14px 0 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.issue-toc-label {
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.issue-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.issue-toc li a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.issue-toc li a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.toc-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  flex: none;
+}
+
+.toc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: none;
+  transform: translateY(-1px);
+  background: var(--accent);
+}
+
+.toc-dot-tech { background: var(--cat-tech-bd); box-shadow: inset 0 0 0 1px var(--cat-tech); }
+.toc-dot-contra { background: var(--cat-contra-bd); box-shadow: inset 0 0 0 1px var(--cat-contra); }
+.toc-dot-art { background: var(--cat-art-bd); box-shadow: inset 0 0 0 1px var(--cat-art); }
+
+.entry {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 20px;
+}
+
+.entry:last-of-type {
+  border-bottom: none;
+}
+
+.entry-header {
+  margin-bottom: 18px;
+}
+
+.entry-header .pill {
+  margin-bottom: 10px;
+}
+
+.entry h2 {
+  font-family: var(--serif);
+  font-size: clamp(22px, 4vw, 27px);
+  line-height: 1.32;
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.entry h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.entry h2 a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.ext-arrow {
+  font-family: var(--sans);
+  font-size: 0.68em;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 5px;
+  vertical-align: 0.12em;
+}
+
+.entry h2 a:hover .ext-arrow {
+  color: var(--accent);
+}
+
+.entry p.entry-context {
+  margin: 0 0 18px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--rule);
+  background: var(--code-bg);
+  border-radius: 0 6px 6px 0;
+  font-size: 13.8px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.entry-tech .entry-context { border-left-color: var(--cat-tech-bd); }
+.entry-contra .entry-context { border-left-color: var(--cat-contra-bd); }
+.entry-art .entry-context { border-left-color: var(--cat-art-bd); }
+
+.entry-start {
+  margin: 20px 0 16px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.entry-start-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.field-tag {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+  margin-right: 6px;
+}
+
+.entry-start .field-tag {
+  margin-right: 0;
+  color: var(--accent);
+}
+
+.entry-orig-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.entry-meta {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.entry-figure {
+  margin: 22px 0 24px;
+  padding: 0;
+}
+
+.entry-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.entry-figure figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.subhead {
+  margin: 22px 0 8px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.entry p {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+}
+
+.entry code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: var(--ink);
+}
+
+.cite {
+  font-size: 0.72em;
+  margin-left: 1px;
+}
+
+.cite a {
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sources {
+  margin-top: 16px;
+  padding-top: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.sources-label {
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.sources ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.sources li {
+  word-break: break-word;
+}
+
+.cite-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.issue-footer {
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.issue-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.issue-pager a {
+  text-decoration: none;
+  color: var(--ink-soft);
+}
+
+.issue-pager a:hover {
+  color: var(--accent);
+}
+
+.site-foot {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.format-tag {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.toc-tag {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.filter-disclosure {
+  margin: -24px 0 24px;
+}
+
+.filter-disclosure summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  padding: 2px 0;
+}
+
+.filter-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.filter-disclosure summary::after {
+  content: "▾";
+  font-size: 11px;
+  transition: transform 0.15s ease;
+}
+
+.filter-disclosure[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.filter-disclosure summary:hover {
+  color: var(--ink);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-btn {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.filter-btn:hover {
+  border-color: var(--ink-soft);
+}
+
+.filter-btn.is-active {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+.filter-search {
+  flex: 1 1 170px;
+  min-width: 150px;
+  max-width: 240px;
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+.filter-search:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.filter-empty {
+  display: none;
+  margin: 24px 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-nav">
+      <a class="site-brand" href="../index.html">每周推荐</a>
+      <a href="../index.html">← 全部期次</a>
+    </nav>
+    <header class="mast">
+      <p class="mast-kicker">2026-12-26 · 5 条</p>
+      <h1>每周推荐｜2026-12-26</h1>
+      
+    </header>
+    <nav class="issue-toc" aria-label="本期目录"><div class="issue-toc-label">本期目录</div><ol><li><a href="#item-1"><span class="toc-num">01</span><span class="toc-dot toc-dot-tech" aria-hidden="true"></span><span>把图搜索对齐到 SSD 的异步流水线</span><span class="toc-tag">16页 OSDI 论文</span></a></li><li><a href="#item-2"><span class="toc-num">02</span><span class="toc-dot toc-dot-tech" aria-hidden="true"></span><span>以 KVCache 为中心的存算分离调度</span><span class="toc-tag">16页 FAST 论文</span></a></li><li><a href="#item-3"><span class="toc-num">03</span><span class="toc-dot toc-dot-contra" aria-hidden="true"></span><span>系综期望为何替不了时间平均</span><span class="toc-tag">6页 PDF</span></a></li><li><a href="#item-4"><span class="toc-num">04</span><span class="toc-dot toc-dot-art" aria-hidden="true"></span><span>1998 年拨号上网家谱推理</span><span class="toc-tag">免费网页原版 / Steam</span></a></li><li><a href="#item-5"><span class="toc-num">05</span><span class="toc-dot toc-dot-art" aria-hidden="true"></span><span>机械大脑自剖与宇宙气压平衡</span><span class="toc-tag">15min 英文短篇</span></a></li></ol></nav>
+    <main>
+      <article class="entry entry-tech" id="item-1"><div class="entry-header"><span class="pill pill-tech">论文</span><h2><a href="https://www.usenix.org/conference/osdi25/presentation/guo" target="_blank" rel="noopener noreferrer">把图搜索对齐到 SSD 的异步流水线<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">Achieving Low-Latency Graph-Based Vector Search via Aligning Best-First Search Algorithm with SSD</p><p class="entry-meta">Hao Guo, Youyou Lu｜2025-07</p></div><p class="entry-context"><span class="field-tag">关联</span>与你近期在 Rust 版 DiskANN 上调优大 K 与固定 beam_width 时的异步 I/O 延迟/吞吐权衡有关。</p><p>盘上 DiskANN 的延迟通常是内存版 Vamana 的 3–4 倍，症结在于最佳优先搜索强迫计算与 I/O 串行，且每步批量同步等待最慢的 SSD 读请求（W=32 时 I/O 流水线利用率仅 58%）。PipeANN 指出图索引存在多条收敛路径，下一次读盘只需看内存候选池而不必等上轮完成，从而实现计算与 I/O 重叠。</p><p>为化解宽流水线带来的无效读盘，作者将搜索拆为逼近阶段（内存入口图 + 窄初始宽度 W=4）与收敛阶段（随未验证 top-k 增多动态放宽宽度），并限制多路 I/O 同时返回时的补发节奏。2025 年 OSDI 评测口径下（1 亿至 14 亿向量、recall10@10=0.9、io_uring 后端），其延迟降至 DiskANN 的 35.0%、吞吐提升 1.71 倍；作者也明确标出边界：在 0.99 极高召回、磁盘带宽打满的场景下，投机 I/O 仍会令吞吐低于做了页面重排的 Starling。</p><div class="entry-start"><div class="entry-start-head"><span class="field-tag">入口</span><span class="format-tag">16页 OSDI 论文</span></div><div>直奔 §2.2（最佳优先搜索与 SSD 的两处错配）与 §4.2（两阶段动态流水线宽度及 Figure 8 拐点）。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://www.usenix.org/conference/osdi25/presentation/guo" target="_blank" rel="noopener noreferrer">USENIX OSDI &#x27;25 论文页 ↗</a></li><li><a href="https://www.usenix.org/system/files/osdi25-guo.pdf" target="_blank" rel="noopener noreferrer">OSDI &#x27;25 原文 PDF ↗</a></li><li><a href="https://github.com/thustorage/PipeANN" target="_blank" rel="noopener noreferrer">PipeANN 开源仓库 ↗</a></li></ul></aside></article><article class="entry entry-tech" id="item-2"><div class="entry-header"><span class="pill pill-tech">论文</span><h2><a href="https://www.usenix.org/conference/fast25/presentation/qin" target="_blank" rel="noopener noreferrer">以 KVCache 为中心的存算分离调度<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">Mooncake: Trading More Storage for Less Computation — A KVCache-centric Architecture for Serving LLM Chatbot</p><p class="entry-meta">Ruoyu Qin, Zheming Li, Weiran He, Jialei Cui, Feng Ren, Mingxing Zhang, Yongwei Wu, Weimin Zheng, Xinran Xu｜2025-02</p></div><figure class="entry-figure"><a href="../assets/2026-12-26/mooncake-architecture.jpg" target="_blank" rel="noopener noreferrer"><img src="../assets/2026-12-26/mooncake-architecture.jpg" alt="Mooncake KVCache-centric 分离架构与存储/传输引擎组件图（官方仓库）" loading="lazy"></a><figcaption>Mooncake KVCache-centric 分离架构与存储/传输引擎组件图（官方仓库） · <a href="https://github.com/kvcache-ai/Mooncake/raw/main/image/components.png" target="_blank" rel="noopener noreferrer">图片来源</a></figcaption></figure><p class="entry-context"><span class="field-tag">关联</span>与你近期关注的 KV-Cache 卸载至 SSD，以及冷存储重计算与 I/O 延迟掩盖的系统对照有关。</p><p>Mooncake 将 GPU 集群中未充分利用的 CPU、DRAM、SSD 与 RDMA 网卡聚合成全局分布式缓存池（Mooncake Store），在 Prefill 与 Decoding 分离的基础上，由调度器 Conductor 综合前缀命中率、实例负载与 TTFT/TBT SLO 联合派发请求，并通过层间流水把缓存传输与预填充计算重叠。</p><p>论文 §2.2 给出缓存复用跑赢重算的带宽/算力下界：在 2025 年 FAST 评测口径下（LLaMA3-70B、前缀长 8192），8×A800 节点只需 6 GB/s 加载带宽即可改善 TTFT，算力更高的 8×H800 则需 19 GB/s。真实长上下文轨迹下有效请求容量提升 59%–498%，但一旦热点块集中或过载未做预测性提前拒绝，传输拥塞与被弃置的预填充会迅速拉低 goodput。</p><div class="entry-start"><div class="entry-start-head"><span class="field-tag">入口</span><span class="format-tag">16页 FAST 论文</span></div><div>优先看 §2.2（公式 2 的存算置换带宽下界）与 §3.1–3.2（Mooncake Store 组织与层间传输流水）。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://www.usenix.org/conference/fast25/presentation/qin" target="_blank" rel="noopener noreferrer">USENIX FAST &#x27;25 论文页 ↗</a></li><li><a href="https://www.usenix.org/system/files/fast25-qin.pdf" target="_blank" rel="noopener noreferrer">FAST &#x27;25 原文 PDF ↗</a></li><li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank" rel="noopener noreferrer">Mooncake 开源仓库与真实轨迹 ↗</a></li></ul></aside></article><article class="entry entry-contra" id="item-3"><div class="entry-header"><span class="pill pill-contra">边界 · 旧文</span><h2><a href="https://ergodicityeconomics.com/assets/papers/pdfs/Peters2019.pdf" target="_blank" rel="noopener noreferrer">系综期望为何替不了时间平均<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">The ergodicity problem in economics</p><p class="entry-meta">Ole Peters｜2019-12</p></div><p class="entry-context"><span class="field-tag">关联</span>与你近期精读《反脆弱》时辨析非对称赔率幅度、以及整理跨学科判断尺的讨论有关。</p><p>抛一枚均匀硬币，正面总资产涨 50%，反面跌 40%。按平行世界平均算，单次期望收益是 +5%，主流期望效用理论只能用“心理厌恶风险”解释为何多数人拒绝下注；作者指出这里藏着物理错误——乘法增长的财富不满足遍历性（ergodicity），单个个体只能沿时间线连续承受乘积结果，典型单轮增长率其实是 √(1.5×0.6)−1 ≈ −5.1%。</p><p>文章把沿用三百年的效用函数重译为“为非遍历过程构造遍历观测量”的变换，并引述哥本哈根团队的对照实验：同一批受试者在加法赌局与乘法赌局间切换时，拟合出的风险厌恶参数 η 整体右移，说明许多被归因于人性非理性的决策，实则是动态规则本身的约束。</p><div class="entry-start"><div class="entry-start-head"><span class="field-tag">入口</span><span class="format-tag">6页 PDF</span></div><div>直接读前 4 页的硬币赌局、Fig. 2 轨迹分化图，以及末尾 A discriminating experiment 的对照实验。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://ergodicityeconomics.com/assets/papers/pdfs/Peters2019.pdf" target="_blank" rel="noopener noreferrer">Nature Physics 2019 作者公开 PDF ↗</a></li></ul></aside></article><article class="entry entry-art" id="item-4"><div class="entry-header"><span class="pill pill-art">跨领域作品</span><h2><a href="https://store.steampowered.com/app/2754380/The_Roottrees_are_Dead" target="_blank" rel="noopener noreferrer">1998 年拨号上网家谱推理<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">The Roottrees are Dead</p><p class="entry-meta">Jeremy Johnston / Evil Trout Inc.｜2023</p></div><figure class="entry-figure"><a href="../assets/2026-12-26/roottrees-screenshot.jpg" target="_blank" rel="noopener noreferrer"><img src="../assets/2026-12-26/roottrees-screenshot.jpg" alt="《The Roottrees are Dead》1998 年桌面检索界面与软木板家谱（Steam 官方截图）" loading="lazy"></a><figcaption>《The Roottrees are Dead》1998 年桌面检索界面与软木板家谱（Steam 官方截图） · <a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2754380/ss_fbdc2236369583a9123f2bcfc1bba1e915c62d02.1920x1080.jpg" target="_blank" rel="noopener noreferrer">图片来源</a></figcaption></figure><p>1998 年，糖果巨头 Roottree 家族私人飞机失事，十亿美元遗产按古怪遗嘱只能分给血亲。你坐在木桌前，面对一块贴满空白剪影的软木板家谱、一台 CRT 电脑和拨号上网的早期搜索引擎，没有任务箭头，只能自己拟关键词查网页、旧期刊和图书馆微缩胶片。</p><p>单条线索往往只给半句八卦、合影角落或一段歌词，必须交叉比对姓名、照片与职业，每填对三人锁定一次结果。它把信息检索本身做成了解谜动作：你能想到什么词，世界才对你敞开哪一页。</p><div class="entry-start"><div class="entry-start-head"><span class="field-tag">入口</span><span class="format-tag">免费网页原版 / Steam</span></div><div>可直接打开 itch.io 的 2023 免费浏览器原版试玩前 15 分钟；2025 年 Steam 重制版含手绘美术与简体中文。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://store.steampowered.com/app/2754380/The_Roottrees_are_Dead" target="_blank" rel="noopener noreferrer">Steam 官方商店页（2025 重制版） ↗</a></li><li><a href="https://jjohnstongames.itch.io/the-roottrees-are-dead" target="_blank" rel="noopener noreferrer">itch.io 2023 免费网页原版 ↗</a></li></ul></aside></article><article class="entry entry-art" id="item-5"><div class="entry-header"><span class="pill pill-art">跨领域作品</span><h2><a href="https://www.lightspeedmagazine.com/fiction/exhalation/" target="_blank" rel="noopener noreferrer">机械大脑自剖与宇宙气压平衡<span class="ext-arrow" aria-hidden="true">↗</span></a></h2><p class="entry-orig-title">Exhalation</p><p class="entry-meta">Ted Chiang｜2008</p></div><p>一个每天靠更换一对高压氩气“肺”维生的机械种族，某年新年发现各地不同构造的钟楼都比报时官念完一小时颂诗更早敲响。一名解剖学家搭建了一套潜望镜与机械臂，在自己仍有意识时打开颅壳，亲眼观察大脑内部。</p><p>显微镜下没有刻满符号的金箔卷轴，只有被气流托举、高速翻转的金箔叶片阵列——记忆与意识本身就是持续流动的气压模式。钟表没有变快，而是封闭宇宙的背景气压逐年升高、气流压差缩小，所有人的思维正在整体变慢，每一次思考都在把世界推向静止的平衡态。</p><div class="entry-start"><div class="entry-start-head"><span class="field-tag">入口</span><span class="format-tag">15min 英文短篇</span></div><div>Lightspeed Magazine 全文免费在线可读（约 6500 词），可直接从开篇新年钟楼异常读到中段颅内自剖。</div></div><aside class="sources"><div class="sources-label">原文与来源</div><ul><li><a href="https://www.lightspeedmagazine.com/fiction/exhalation/" target="_blank" rel="noopener noreferrer">Lightspeed Magazine 全文在线 ↗</a></li></ul></aside></article>
+    </main>
+    <footer class="issue-footer">
+      <div class="issue-pager">
+        <span></span><a href="2026-12-19-2.html">较早一期：2026-12-19-2 →</a>
+      </div>
+      <div><a href="../index.html">返回归档列表</a></div>
+    </footer>
+  </div>
+</body>
+</html>
